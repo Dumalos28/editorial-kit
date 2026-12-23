@@ -1,0 +1,507 @@
+---
+import Base from '../layouts/Base.astro';
+import KitTabs from '../components/KitTabs.astro';
+import CodeBlock from '../components/CodeBlock.astro';
+import { href, asset } from '../lib/url';
+
+export const prerender = true;
+
+const colors = [
+	{ token: '--color-paper', short: '--paper', hex: '#f3efe4', role: 'Page background', note: 'Warm paper — never pure white.' },
+	{ token: '--color-paper-2', short: '--paper-2', hex: '#e9e3d2', role: 'Second surface', note: 'Cards, callouts, status boxes.' },
+	{ token: '--color-ink', short: '--ink', hex: '#13120e', role: 'Primary text & dark surfaces', note: 'Near-black — never pure black.' },
+	{ token: '--color-ink-2', short: '--ink-2', hex: '#3c3930', role: 'Body copy', note: 'Softer than ink for long reading.' },
+	{ token: '--color-ink-3', short: '--ink-3', hex: '#655f50', role: 'Muted labels', note: '5.5:1 on paper — still AA.' },
+	{ token: '--color-rule', short: '--rule', hex: '#cbc2ac', role: 'Hairlines & borders', note: '1px rules do the dividing.' },
+	{ token: '--color-signal', short: '--signal', hex: '#c43d12', role: 'The accent', note: 'Active, emphasis, one italic word.' },
+	{ token: '--color-signal-2', short: '--signal-2', hex: '#9a2f0b', role: 'Accent hover', note: 'Pressed / link hover state.' },
+	{ token: '--color-ember', short: '--ember', hex: '#ff7a4d', role: 'Accent on dark', note: '7.3:1 on ink — small text safe.' },
+];
+
+const contrast = [
+	['ink on paper', '16.3 : 1', 'AAA'],
+	['ink-2 on paper', '10.0 : 1', 'AAA'],
+	['ink-3 on paper', '5.5 : 1', 'AA'],
+	['ink-3 on paper-2', '5.0 : 1', 'AA'],
+	['signal on paper', '4.5 : 1', 'AA'],
+	['signal-2 on paper', '6.6 : 1', 'AA'],
+	['paper on ink', '16.3 : 1', 'AAA'],
+	['paper / 75 on ink', '9.5 : 1', 'AAA'],
+	['paper / 50 on ink', '4.8 : 1', 'AA'],
+	['ember on ink', '7.3 : 1', 'AA'],
+];
+
+const families = [
+	{
+		role: 'Display',
+		name: 'Instrument Serif',
+		sampleStyle: 'font-family: "Instrument Serif", Georgia, serif; font-weight: 400;',
+		stack: '"Instrument Serif", "Iowan Old Style", Georgia, serif',
+		token: '--font-display',
+		use: 'Page titles, section headings, card titles and the one italic accent word. 400 regular + a true italic. Never body copy.',
+		files: [
+			{ label: 'Regular .woff2', file: 'instrument-serif-latin-400-normal.woff2' },
+			{ label: 'Italic .woff2', file: 'instrument-serif-latin-400-italic.woff2' },
+		],
+	},
+	{
+		role: 'Body',
+		name: 'Instrument Sans',
+		sampleStyle: 'font-family: "Instrument Sans", system-ui, sans-serif; font-weight: 500;',
+		stack: '"Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
+		token: '--font-sans',
+		use: 'Paragraphs, buttons, form fields, captions. One variable file covers 400–700, plus a variable italic.',
+		files: [
+			{ label: 'Variable .woff2', file: 'instrument-sans-latin-wght-normal.woff2' },
+			{ label: 'Variable italic .woff2', file: 'instrument-sans-latin-wght-italic.woff2' },
+		],
+	},
+	{
+		role: 'Meta',
+		name: 'JetBrains Mono',
+		sampleStyle: 'font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 500;',
+		stack: '"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace',
+		token: '--font-mono',
+		use: 'Overlines, numbers, code, captions — 11px uppercase with 0.13em tracking. Never for paragraphs.',
+		files: [{ label: 'Variable .woff2', file: 'jetbrains-mono-latin-wght-normal.woff2' }],
+	},
+];
+
+const scale = [
+	{ name: 'Display', cls: 'display', spec: 'clamp(2.9rem, 8vw, 6.6rem) · 400 · lh .92 · ls −.022em', sample: 'Paper & ink' },
+	{ name: 'Heading 1', cls: 'h1', spec: 'clamp(2.4rem, 6.4vw, 5rem) · 400 · lh .95 · ls −.02em', sample: 'The tokens' },
+	{ name: 'Heading 2', cls: 'h2', spec: 'clamp(1.9rem, 3.6vw, 2.9rem) · 400 · lh 1 · ls −.015em', sample: 'Start here, not everywhere.' },
+	{ name: 'Heading 3', cls: 'h3', spec: '1.35rem · 400 · lh 1.1', sample: 'Card title' },
+	{ name: 'Lede', cls: 'lede', spec: 'clamp(1.08rem, 1.6vw, 1.2rem) · lh 1.65 · max 54ch', sample: 'A warm, print-inspired system for portfolios and docs.' },
+	{ name: 'Body', cls: 'body', spec: '1rem · lh 1.65 · max 66ch', sample: 'Every colour, font and space comes from one token file.' },
+	{ name: 'Small', cls: 'small', spec: '0.9rem · lh 1.6 · muted', sample: 'Captions and supporting notes.' },
+	{ name: 'Label', cls: 'label', spec: '0.6875rem mono · 500 · uppercase · ls .13em', sample: 'Track 01 — Structure' },
+	{ name: 'Mono', cls: 'mono', spec: '0.82rem mono · lh 1.7', sample: 'const ink = "#13120e";' },
+];
+
+const spacing = [
+	['--space-1', '0.25rem'],
+	['--space-2', '0.5rem'],
+	['--space-3', '0.75rem'],
+	['--space-4', '1rem'],
+	['--space-6', '1.5rem'],
+	['--space-8', '2rem'],
+	['--space-12', '3rem'],
+	['--space-16', '4rem'],
+	['--space-24', '6rem'],
+];
+
+const colorCss = `:root {
+  --paper: #f3efe4;
+  --paper-2: #e9e3d2;
+  --ink: #13120e;
+  --ink-2: #3c3930;
+  --ink-3: #655f50;
+  --rule: #cbc2ac;
+  --signal: #c43d12;
+  --signal-2: #9a2f0b;
+  --ember: #ff7a4d;
+}`;
+
+const typeCss = `--font-display: "Instrument Serif", Georgia, serif;
+--font-sans: "Instrument Sans", system-ui, sans-serif;
+--font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+.display { font-family: var(--font-display); font-size: clamp(2.9rem, 8vw, 6.6rem); line-height: 0.92; letter-spacing: -0.022em; }
+.h2      { font-family: var(--font-display); font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1; letter-spacing: -0.015em; }
+.label   { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-3); }
+.accent  { font-style: italic; color: var(--signal); }`;
+
+const layoutCss = `--shell-max: 82rem;
+--gutter: clamp(1.25rem, 4vw, 3.5rem);
+--measure: 66ch;
+--space-1: 0.25rem;  --space-2: 0.5rem;  --space-3: 0.75rem;
+--space-4: 1rem;     --space-6: 1.5rem;  --space-8: 2rem;
+--space-12: 3rem;    --space-16: 4rem;   --space-24: 6rem;`;
+
+const shapeCss = `--radius: 0px;
+--border: 1px solid var(--rule);
+--border-strong: 1px solid var(--ink);
+--shadow-sm: 4px 4px 0 0 var(--ink);
+--shadow-md: 8px 8px 0 0 var(--ink);
+--shadow-accent: 9px 9px 0 0 var(--signal);`;
+
+const motionCss = `--ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);  /* reveals, arrows, hovers */
+--ease-out-back: cubic-bezier(0.34, 1.4, 0.64, 1); /* check marks only        */
+--dur-fast: 180ms;   --dur-mid: 300ms;
+--dur-reveal: 720ms; --dur-hero: 950ms;`;
+---
+
+<Base
+	title="Foundations — The Editorial Kit"
+	description="Colour, typography, space, shape and motion: every foundation of The Editorial Kit with copyable tokens, font stacks and downloads."
+>
+	<KitTabs current="foundations" />
+
+	<section class="shell pt-10 sm:pt-14">
+		<p class="label fade-up flex items-center gap-3" style="--d: 20ms">
+			<span class="h-1.5 w-1.5 bg-signal" aria-hidden="true"></span>
+			02 — Foundations
+		</p>
+		<h1 class="h1 mt-5">
+			<span class="line-mask"><span class="line-inner">The tokens.</span></span>
+			<span class="line-mask"><em class="line-inner accent" style="--d: 150ms">Everything else follows.</em></span>
+		</h1>
+		<p class="lede fade-up mt-6" style="--d: 300ms">
+			Nine colours, three typefaces, one spacing rhythm, one shadow style, two easing curves. Tap any swatch, font
+			stack or snippet to copy it — or download the raw files.
+		</p>
+
+		<div class="fade-up mt-7 flex flex-wrap items-center gap-x-4 gap-y-3" style="--d: 400ms">
+			<a class="btn" href={asset('kit/editorial-kit.zip')} download>
+				Download the kit (.zip)
+				<span aria-hidden="true">↓</span>
+			</a>
+			<a class="glink ulink text-[0.95rem]" href={asset('kit/tokens.css')} download>
+				tokens.css
+				<span class="arrow-move" aria-hidden="true">↓</span>
+			</a>
+			<a class="glink ulink text-[0.95rem]" href={asset('kit/fonts.css')} download>
+				fonts.css
+				<span class="arrow-move" aria-hidden="true">↓</span>
+			</a>
+		</div>
+
+		<nav class="chip-row no-scrollbar mt-8" aria-label="On this page">
+			<a class="chip" href="#colour"><span class="num">01</span>Colour</a>
+			<a class="chip" href="#typography"><span class="num">02</span>Typography</a>
+			<a class="chip" href="#space"><span class="num">03</span>Space &amp; grid</a>
+			<a class="chip" href="#shape"><span class="num">04</span>Shape &amp; depth</a>
+			<a class="chip" href="#motion"><span class="num">05</span>Motion</a>
+		</nav>
+	</section>
+
+	<!-- 01 Colour -->
+	<section id="colour" class="shell mt-16 sm:mt-20">
+		<header data-reveal>
+			<p class="ledger"><span>01</span><span class="ledger-line"></span><span>Colour</span></p>
+			<h2 class="h2 mt-4">Nine colours. <em class="accent">One accent.</em></h2>
+			<p class="lede mt-4">Every token has a single job. Tap <strong>Copy hex</strong> or <strong>Copy var</strong> on any swatch.</p>
+		</header>
+
+		<div class="mt-8 grid grid-cols-2 gap-px border border-rule bg-rule sm:grid-cols-3" data-reveal-group>
+			{
+				colors.map((color) => (
+					<div class="swatch">
+						<div class="swatch-block" style={`background:${color.hex}`} />
+						<div class="swatch-info">
+							<p class="label">{color.short}</p>
+							<p class="mt-1 font-mono text-[0.82rem]">{color.hex}</p>
+							<p class="mt-1.5 text-[0.82rem] leading-snug u-ink-2">{color.role}</p>
+							<p class="mt-1 text-[0.78rem] leading-snug u-ink-3">{color.note}</p>
+							<div class="mt-3 flex flex-wrap gap-1.5">
+								<button type="button" class="mini-btn" data-copy-value={color.hex} aria-label={`Copy ${color.hex}`}>
+									Copy hex
+								</button>
+								<button
+									type="button"
+									class="mini-btn"
+									data-copy-value={`${color.short}: ${color.hex};`}
+									aria-label={`Copy ${color.short} variable`}
+								>
+									Copy var
+								</button>
+							</div>
+						</div>
+					</div>
+				))
+			}
+		</div>
+
+		<div class="mt-8 grid gap-8 lg:grid-cols-12">
+			<div class="lg:col-span-6" data-reveal>
+				<p class="label">Colour rules</p>
+				<ul class="arrow-list mt-4">
+					<li>Paper and ink, never <code class="font-mono text-[0.85em]">#fff</code> or <code class="font-mono text-[0.85em]">#000</code>.</li>
+					<li>One accent colour — under ~5% of the pixels on a page.</li>
+					<li>Hairlines use <code class="font-mono text-[0.85em]">--rule</code>, never a second accent.</li>
+					<li>On dark surfaces switch the accent to <code class="font-mono text-[0.85em]">--ember</code> for small text.</li>
+					<li>No gradients. Depth comes from one hard shadow offset, not blur.</li>
+				</ul>
+			</div>
+			<div class="lg:col-span-6" data-reveal>
+				<p class="label">Contrast, checked (WCAG 2.2)</p>
+				<ul class="mt-4 border-t border-ink">
+					{
+						contrast.map(([pair, ratio, grade]) => (
+							<li class="flex items-baseline justify-between gap-4 border-b border-rule py-2.5 text-[0.92rem]">
+								<span class="u-ink-2">{pair}</span>
+								<span class="flex items-baseline gap-3">
+									<span class="font-mono text-[0.78rem]">{ratio}</span>
+									<span class="label u-ink">{grade}</span>
+								</span>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</div>
+
+		<div class="mt-8" data-reveal>
+			<CodeBlock label="tokens.css — colour" code={colorCss} />
+		</div>
+	</section>
+
+	<!-- 02 Typography -->
+	<section id="typography" class="shell mt-20 sm:mt-28">
+		<header data-reveal>
+			<p class="ledger"><span>02</span><span class="ledger-line"></span><span>Typography</span></p>
+			<h2 class="h2 mt-4">Three families, <em class="accent">three jobs.</em></h2>
+			<p class="lede mt-4">
+				Serif for display, sans for reading, mono for metadata. All three are included in the kit as self-hosted
+				<code class="font-mono text-[0.85em]">.woff2</code> files — download them below or copy the font stack.
+			</p>
+		</header>
+
+		<div class="mt-8 grid gap-4 lg:grid-cols-3" data-reveal-group>
+			{
+				families.map((family) => (
+					<article class="card flex flex-col">
+						<div class="flex items-baseline justify-between gap-3">
+							<span class="label">{family.role}</span>
+							<span class="label">{family.token}</span>
+						</div>
+						<p class="mt-5 text-[4.2rem] leading-[0.9] tracking-[-0.02em]" style={family.sampleStyle} aria-hidden="true">
+							Aa
+						</p>
+						<h3 class="h3 mt-5">{family.name}</h3>
+						<p class="mt-2 text-[0.9rem] leading-relaxed u-ink-2">{family.use}</p>
+						<p class="mt-3 break-words font-mono text-[0.72rem] leading-relaxed u-ink-3">{family.stack}</p>
+						<div class="mt-5 flex flex-wrap gap-1.5 border-t border-rule pt-4">
+							<button type="button" class="mini-btn" data-copy-value={`font-family: ${family.stack};`}>
+								Copy font-family
+							</button>
+							{family.files.map((file) => (
+								<a class="mini-btn" href={asset(`kit/fonts/${file.file}`)} download aria-label={`Download ${file.label}`}>
+									↓ {file.label}
+								</a>
+							))}
+						</div>
+					</article>
+				))
+			}
+		</div>
+
+		<p class="small mt-4" data-reveal>
+			Licences: SIL Open Font License 1.1 — included in the zip under <code class="font-mono text-[0.85em]">kit/fonts/</code>.
+			Download <a class="ulink" href={asset('kit/fonts.css')} download>fonts.css</a> for the ready-made <code class="font-mono text-[0.85em]">@font-face</code> rules.
+		</p>
+
+		<div class="mt-12" data-reveal>
+			<p class="label">The fluid scale — live samples</p>
+			<ul class="mt-4 border-t border-ink">
+				{
+					scale.map((row) => (
+						<li class="grid gap-x-6 gap-y-2 border-b border-rule py-5 sm:grid-cols-12 sm:items-baseline">
+							<div class="overflow-hidden sm:col-span-7">
+								<p class={row.cls}>{row.sample}</p>
+							</div>
+							<div class="sm:col-span-5">
+								<p class="font-mono text-[0.78rem]">{row.name}</p>
+								<p class="mt-1 break-words font-mono text-[0.68rem] leading-relaxed u-ink-3">.{row.cls} · {row.spec}</p>
+							</div>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+
+		<div class="mt-10 grid gap-8 lg:grid-cols-12">
+			<div class="lg:col-span-5" data-reveal>
+				<p class="label">Type rules</p>
+				<ul class="arrow-list mt-4">
+					<li>One italic accent word per headline, in <code class="font-mono text-[0.85em]">--signal</code>.</li>
+					<li>Display line-height 0.92–1.0 and tracking −0.015 to −0.022em.</li>
+					<li>Labels: 11px mono, uppercase, 0.13em tracking — a few words only.</li>
+					<li>Body stays under 66 characters per line; ledes under 54.</li>
+					<li>No more than three type sizes in one section.</li>
+				</ul>
+			</div>
+			<div class="lg:col-span-7" data-reveal>
+				<CodeBlock label="typography tokens & classes" code={typeCss} />
+			</div>
+		</div>
+	</section>
+
+	<!-- 03 Space & grid -->
+	<section id="space" class="shell mt-20 sm:mt-28">
+		<header data-reveal>
+			<p class="ledger"><span>03</span><span class="ledger-line"></span><span>Space &amp; grid</span></p>
+			<h2 class="h2 mt-4">A rhythm you can <em class="accent">feel.</em></h2>
+			<p class="lede mt-4">A 4px base, nine steps, one 82rem shell. Tap any spacing token to copy it.</p>
+		</header>
+
+		<div class="mt-8 grid gap-8 lg:grid-cols-12">
+			<div class="lg:col-span-6" data-reveal>
+				<p class="label">Spacing scale</p>
+				<ul class="mt-4 border-t border-ink">
+					{
+						spacing.map(([token, value]) => (
+							<li class="flex items-center gap-3 border-b border-rule py-2.5">
+								<button
+									type="button"
+									class="mini-btn w-[5.6rem] shrink-0 justify-center"
+									data-copy-value={`${token}: ${value};`}
+									aria-label={`Copy ${token}`}
+								>
+									{token}
+								</button>
+								<span class="h-3 shrink-0 bg-signal" style={`width:${parseFloat(value) * 16}px`} aria-hidden="true" />
+								<span class="font-mono text-[0.75rem]">{value}</span>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+
+			<div class="lg:col-span-6" data-reveal>
+				<p class="label">Layout rules</p>
+				<ul class="arrow-list mt-4">
+					<li>Shell: <code class="font-mono text-[0.85em]">max-width: 82rem</code> with <code class="font-mono text-[0.85em]">padding-inline: clamp(1.25rem, 4vw, 3.5rem)</code>.</li>
+					<li>12-column grid; a single column on phones.</li>
+					<li>Reading measure: <code class="font-mono text-[0.85em]">66ch</code> body, <code class="font-mono text-[0.85em]">54ch</code> lede.</li>
+					<li>Section rhythm: 4–7rem between blocks; 1–1.5rem inside cards.</li>
+					<li>Breakpoints: 30rem xs · 40rem sm · 48rem md · 64rem lg · 80rem xl.</li>
+				</ul>
+
+				<div class="mt-8">
+					<p class="label">Hairline grid — 1px gaps over --rule</p>
+					<div class="mt-3 grid grid-cols-3 gap-px border border-rule bg-rule" aria-hidden="true">
+						<div class="bg-paper p-4 text-center font-mono text-[0.65rem]">01</div>
+						<div class="bg-paper p-4 text-center font-mono text-[0.65rem]">02</div>
+						<div class="bg-paper p-4 text-center font-mono text-[0.65rem]">03</div>
+					</div>
+				</div>
+
+				<div class="mt-6">
+					<CodeBlock label="layout & space tokens" code={layoutCss} />
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- 04 Shape & depth -->
+	<section id="shape" class="shell mt-20 sm:mt-28">
+		<header data-reveal>
+			<p class="ledger"><span>04</span><span class="ledger-line"></span><span>Shape &amp; depth</span></p>
+			<h2 class="h2 mt-4">Square corners, <em class="accent">honest shadows.</em></h2>
+			<p class="lede mt-4">One radius (zero), two borders and three hard offset shadows. Copy any value with one tap.</p>
+		</header>
+
+		<div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
+			<div class="card">
+				<p class="label">Hairline</p>
+				<div class="mt-4 h-20 border border-rule bg-paper-2" aria-hidden="true"></div>
+				<p class="mt-3 break-words font-mono text-[0.7rem]">border: 1px solid var(--rule)</p>
+				<button type="button" class="mini-btn mt-3" data-copy-value="border: 1px solid var(--rule);">Copy CSS</button>
+			</div>
+			<div class="card">
+				<p class="label">Strong border</p>
+				<div class="mt-4 h-20 border border-ink bg-paper-2" aria-hidden="true"></div>
+				<p class="mt-3 break-words font-mono text-[0.7rem]">border: 1px solid var(--ink)</p>
+				<button type="button" class="mini-btn mt-3" data-copy-value="border: 1px solid var(--ink);">Copy CSS</button>
+			</div>
+			<div class="card">
+				<p class="label">Hard shadow</p>
+				<div class="h-20 border border-ink bg-paper-2" style="margin-top:1rem;margin-right:8px;margin-bottom:8px;box-shadow:8px 8px 0 0 var(--ink)" aria-hidden="true"></div>
+				<p class="mt-3 break-words font-mono text-[0.7rem]">box-shadow: 8px 8px 0 0 var(--ink)</p>
+				<button type="button" class="mini-btn mt-3" data-copy-value="box-shadow: 8px 8px 0 0 var(--ink);">Copy CSS</button>
+			</div>
+			<div class="card">
+				<p class="label">Accent shadow</p>
+				<div class="h-20 border border-ink bg-ink" style="margin-top:1rem;margin-right:9px;margin-bottom:9px;box-shadow:9px 9px 0 0 var(--signal)" aria-hidden="true"></div>
+				<p class="mt-3 break-words font-mono text-[0.7rem]">box-shadow: 9px 9px 0 0 var(--signal)</p>
+				<button type="button" class="mini-btn mt-3" data-copy-value="box-shadow: 9px 9px 0 0 var(--signal);">Copy CSS</button>
+			</div>
+		</div>
+
+		<div class="mt-8" data-reveal>
+			<CodeBlock label="shape tokens" code={shapeCss} />
+		</div>
+	</section>
+
+	<!-- 05 Motion -->
+	<section id="motion" class="shell mt-20 sm:mt-28">
+		<header data-reveal>
+			<p class="ledger"><span>05</span><span class="ledger-line"></span><span>Motion</span></p>
+			<h2 class="h2 mt-4">Fast, eased, <em class="accent">and optional.</em></h2>
+			<p class="lede mt-4">
+				Two curves, four durations, transform and opacity only. Hit Replay to see each one — every effect switches
+				off under <code class="font-mono text-[0.85em]">prefers-reduced-motion</code>.
+			</p>
+		</header>
+
+		<div class="mt-8 grid gap-4 sm:grid-cols-2" data-reveal-group>
+			<div class="demo-canvas">
+				<div class="flex items-center justify-between gap-3">
+					<p class="label">01 · Line reveal — 950ms</p>
+					<button type="button" class="replay-btn" data-replay="#demo-line">Replay</button>
+				</div>
+				<div id="demo-line" class="demo-anim mt-7">
+					<p class="font-display text-[clamp(1.7rem,3.4vw,2.4rem)] leading-[0.98] tracking-[-0.02em]">
+						<span class="line-mask"><span class="line-inner">Good work</span></span>
+						<span class="line-mask"><em class="line-inner accent" style="--d: 140ms">needs a point of view.</em></span>
+					</p>
+				</div>
+			</div>
+
+			<div class="demo-canvas">
+				<div class="flex items-center justify-between gap-3">
+					<p class="label">02 · Staggered reveal — 720ms</p>
+					<button type="button" class="replay-btn" data-replay="#demo-fade">Replay</button>
+				</div>
+				<div id="demo-fade" class="demo-anim mt-7 grid gap-2">
+					<div class="fade-up border border-rule bg-paper-2 px-3 py-2.5 text-[0.88rem]" style="--d: 0ms">01 — One idea per section</div>
+					<div class="fade-up border border-rule bg-paper-2 px-3 py-2.5 text-[0.88rem]" style="--d: 130ms">02 — 65ms stagger between items</div>
+					<div class="fade-up border border-rule bg-paper-2 px-3 py-2.5 text-[0.88rem]" style="--d: 260ms">03 — Reveal once, then stay</div>
+				</div>
+			</div>
+
+			<div class="demo-canvas sm:col-span-2">
+				<div class="flex items-center justify-between gap-3">
+					<p class="label">03 · Micro-interaction — 260ms</p>
+					<button type="button" class="replay-btn" data-replay="#demo-arrow">Play</button>
+				</div>
+				<div id="demo-arrow" class="demo-anim mt-7 flex flex-wrap items-center gap-4">
+					<span class="btn">Arrow travels <span class="arrow-move" aria-hidden="true">→</span></span>
+					<span class="small">Hover states move the arrow 3px; nothing bounces, nothing loops.</span>
+				</div>
+			</div>
+		</div>
+
+		<div class="mt-10 grid gap-8 lg:grid-cols-12">
+			<div class="lg:col-span-5" data-reveal>
+				<p class="label">Motion rules</p>
+				<ul class="arrow-list mt-4">
+					<li>Animate <strong>transform</strong> and <strong>opacity</strong> only — never width, height or top.</li>
+					<li>180–300ms for feedback; 720–950ms for entrance and reveals.</li>
+					<li>65ms stagger between siblings, capped at eight items.</li>
+					<li>Reveals fire once through IntersectionObserver, and only when JS + motion are allowed.</li>
+					<li>The reading-progress line and compact header are functional, not decoration.</li>
+				</ul>
+			</div>
+			<div class="lg:col-span-7" data-reveal>
+				<CodeBlock label="motion tokens" code={motionCss} />
+			</div>
+		</div>
+	</section>
+
+	<section class="shell mt-20 sm:mt-28">
+		<div class="card-strong" data-reveal>
+			<div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+				<div class="lg:col-span-8">
+					<p class="ledger"><span>Next</span><span class="ledger-line"></span><span>See it in action</span></p>
+					<h2 class="h2 mt-4">Tokens are the grammar. <em class="accent">Components are the sentences.</em></h2>
+				</div>
+				<div class="flex flex-wrap gap-4 lg:col-span-4 lg:justify-end">
+					<a class="btn" href={href('components')}>Browse components <span class="arrow-move" aria-hidden="true">→</span></a>
+				</div>
+			</div>
+		</div>
+	</section>
+</Base>

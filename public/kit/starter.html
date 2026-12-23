@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- Theme colour paints the Android Chrome address bar (matches --paper). -->
+	<meta name="theme-color" content="#f3efe4">
+	<meta name="color-scheme" content="light">
+	<title>Starter — The Editorial Kit</title>
+	<meta name="description" content="A ready-to-edit starter page built with The Editorial Kit.">
+
+	<!-- 1. Fonts (self-hosted woff2, in ./fonts/), 2. Tokens, 3. Components -->
+	<link rel="stylesheet" href="fonts.css">
+	<link rel="stylesheet" href="tokens.css">
+	<link rel="stylesheet" href="editorial.css">
+
+	<!-- Page-only layout helpers. Everything else lives in editorial.css. -->
+	<style>
+		.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.9rem; }
+		.bar .logo { display: flex; align-items: center; gap: 0.65rem; }
+		.bar .mark { display: flex; width: 2rem; height: 2rem; align-items: center; justify-content: center; background: var(--ink); color: var(--paper); font-family: var(--font-display); font-style: italic; font-size: 1.35rem; line-height: 1; }
+		.bar nav { display: flex; gap: 1.25rem; font-size: 0.875rem; }
+		.hero { padding-block: clamp(3rem, 8vw, 6rem) 0; }
+		.hero .lede { margin-top: 1.5rem; }
+		.hero .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2rem; }
+		.grid-3 { display: grid; gap: 1px; border: 1px solid var(--rule); background: var(--rule); margin-top: 2.5rem; }
+		.grid-3 > * { background: var(--paper); padding: 1.5rem; }
+		@media (min-width: 720px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+		.grid-3 h3 { margin-top: 0.75rem; }
+		.grid-3 p { margin-top: 0.5rem; }
+		.site-header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--paper) 90%, transparent); backdrop-filter: blur(10px); }
+		footer.site-foot { margin-top: 6rem; border-top: 1px solid var(--ink); padding-block: 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; }
+	</style>
+</head>
+<body>
+	<a class="skip-link" href="#main">Skip to content</a>
+	<div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+
+	<!-- Header: .site-header lets editorial.js add the scrolled shadow. -->
+	<header class="site-header">
+		<div class="shell bar">
+			<a class="logo" href="#">
+				<span class="mark" aria-hidden="true">E</span>
+				<span class="h3">Your Name</span>
+			</a>
+			<nav aria-label="Primary">
+				<a class="ulink" href="#work">Work</a>
+				<a class="ulink" href="#about">About</a>
+				<a class="ulink" href="#contact">Contact</a>
+			</nav>
+		</div>
+	</header>
+
+	<main id="main">
+		<section class="shell hero">
+			<p class="label fade-up" style="--d: 20ms">Portfolio — 2026</p>
+
+			<!-- Each headline line is masked and rises on load (pure CSS). -->
+			<h1 class="display" style="margin-top: 1.25rem">
+				<span class="line-mask"><span class="line-inner">Good work</span></span>
+				<span class="line-mask"><em class="line-inner accent" style="--d: 160ms">needs a point of view.</em></span>
+			</h1>
+
+			<p class="lede fade-up" style="--d: 320ms; margin-top: 1.5rem">
+				A starter page built only with The Editorial Kit: paper, ink, one signal colour, three types and
+				real content. Change the words, keep the system.
+			</p>
+
+			<div class="actions fade-up" style="--d: 430ms">
+				<a class="btn" href="#work">See the work <span class="arrow-move" aria-hidden="true">→</span></a>
+				<a class="glink ulink" href="#about">Read the about page <span class="arrow-move" aria-hidden="true">→</span></a>
+			</div>
+
+			<!-- Cards: reveal with a 65ms stagger once they scroll into view. -->
+			<div class="grid-3" id="work" data-reveal-group>
+				<article>
+					<p class="ledger"><span>01</span><span class="ledger-line"></span><span>Card</span></p>
+					<h3 class="h2">Tokens first</h3>
+					<p class="body">Every colour, font and space comes from <code>tokens.css</code>. Change one value and the whole page follows.</p>
+				</article>
+				<article>
+					<p class="ledger"><span>02</span><span class="ledger-line"></span><span>Card</span></p>
+					<h3 class="h2">Hairlines, not boxes</h3>
+					<p class="body">One-pixel rules and whitespace do the dividing. Square corners, hard offset shadows, nothing soft.</p>
+				</article>
+				<article>
+					<p class="ledger"><span>03</span><span class="ledger-line"></span><span>Card</span></p>
+					<h3 class="h2">Motion that helps</h3>
+					<p class="body">Lines rise, sections reveal once, arrows move on hover — and everything stops for <code>prefers-reduced-motion</code>.</p>
+				</article>
+			</div>
+
+			<section id="about" class="u-mt-12" data-reveal>
+				<p class="ledger"><span>04</span><span class="ledger-line"></span><span>Callout</span></p>
+				<div class="callout u-mt-4">
+					<p class="label">Why it reads as professional</p>
+					<p class="body u-mt-2">Restraint. One accent colour, three typefaces, a consistent grid, and every word written for a reason.</p>
+				</div>
+			</section>
+
+			<div class="u-mt-12" data-reveal>
+				<a class="source-card glink" href="https://github.com/Dumalos28/editorial-kit" target="_blank" rel="noopener">
+					<span class="label">Docs ↗</span>
+					<span class="title">The Editorial Kit</span>
+					<span class="note">Tokens, components, 10 preset themes and the rules behind them.</span>
+				</a>
+			</div>
+		</section>
+
+		<footer class="shell site-foot">
+			<p class="label">© 2026 Your Name</p>
+			<p class="label">Set in Instrument Serif, Instrument Sans &amp; JetBrains Mono</p>
+		</footer>
+	</main>
+
+	<!-- Optional helpers: header state, reading progress, reveals, copy buttons, toggles. -->
+	<script src="editorial.js" defer></script>
+</body>
+</html>

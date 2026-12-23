@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/url';
+import { themes } from '../data/themes';
+
+export const prerender = true;
+---
+
+<Base title="Lost — The Editorial Kit" description="That page does not exist. Pick a section and keep going.">
+	<section class="shell py-16 sm:py-24">
+		<p class="label flex items-center gap-3">
+			<span class="h-1.5 w-1.5 bg-signal" aria-hidden="true"></span>
+			404 — wrong turn
+		</p>
+		<h1 class="h1 mt-6 max-w-[16ch]">
+			Nothing here <em class="accent">but paper.</em>
+		</h1>
+		<p class="lede mt-6">That address doesn’t exist. Pick a section below — or open one of the ten presets.</p>
+
+		<div class="mt-8 flex flex-wrap gap-x-5 gap-y-3">
+			<a class="btn" href={href('')}>Overview <span class="arrow-move" aria-hidden="true">→</span></a>
+			<a class="glink ulink text-[0.95rem]" href={href('components')}>Components <span class="arrow-move" aria-hidden="true">→</span></a>
+			<a class="glink ulink text-[0.95rem]" href={href('themes')}>Presets <span class="arrow-move" aria-hidden="true">→</span></a>
+			<a class="glink ulink text-[0.95rem]" href={href('use')}>Use it <span class="arrow-move" aria-hidden="true">→</span></a>
+		</div>
+
+		<ul class="mt-10 grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-5">
+			{
+				themes.map((theme) => (
+					<li class="bg-paper">
+						<a class="block p-4 transition-colors duration-200 hover:bg-paper-2" href={href(`themes/${theme.id}`)}>
+							<span class="label">{theme.num}</span>
+							<span class="mt-2 block font-display text-[1.35rem] leading-none">{theme.name}</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+</Base>

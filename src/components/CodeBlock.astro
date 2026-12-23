@@ -1,0 +1,18 @@
+---
+import { highlight } from '../lib/highlight';
+
+interface Props {
+	code: string;
+	label?: string;
+}
+
+const { code, label = 'snippet' } = Astro.props;
+---
+
+<figure class="codeblock code-card m-0" data-copy-scope>
+	<figcaption class="code-head">
+		<span class="label">{label}</span>
+		<button type="button" class="copy-btn" data-copy aria-label={`Copy ${label} to clipboard`}>Copy</button>
+	</figcaption>
+	<pre class="code-body"><code set:html={highlight(code)} /></pre>
+</figure>

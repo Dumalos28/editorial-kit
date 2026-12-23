@@ -1,0 +1,402 @@
+---
+import Base from '../layouts/Base.astro';
+import KitTabs from '../components/KitTabs.astro';
+import ThemePreview from '../components/ThemePreview.astro';
+import { href } from '../lib/url';
+import { site } from '../data/site';
+import { themes, themeById, presetCss, fontSetup } from '../data/themes';
+
+export const prerender = true;
+
+const heroPresets = ['editorial-paper', 'neon-terminal', 'neo-brutalist-pop', 'midnight-glass'].map(themeById);
+
+const principles = [
+	{
+		title: 'Restraint over decoration',
+		tag: 'Colour',
+		body: 'Nine colours, each with one job. No gradients, no stock photos, no icon library. When nothing is decorative, nothing looks generated.',
+	},
+	{
+		title: 'One accent, under 5% of pixels',
+		tag: 'Colour',
+		body: 'Rust appears only for active state, emphasis and one italic word per headline. Scarcity is why it reads as expensive.',
+	},
+	{
+		title: 'Three typefaces, one hierarchy',
+		tag: 'Type',
+		body: 'Serif for display, sans for reading, mono for metadata. Big scale jumps and tight tracking mean the eye always knows where it is.',
+	},
+	{
+		title: 'Space and hairlines, not boxes',
+		tag: 'Layout',
+		body: '1px rules and generous whitespace do the dividing. Pages stay calm and airy instead of stacking shadowed panels.',
+	},
+	{
+		title: 'A grid you can explain',
+		tag: 'Layout',
+		body: '82rem shell, clamp gutters, 12 columns, a 4/8px spacing rhythm. Nothing is placed by feel; everything lines up.',
+	},
+	{
+		title: 'Square corners, hard shadows',
+		tag: 'Shape',
+		body: 'Radius zero and one offset-shadow style give a printed, deliberate feel. It cannot be mistaken for a default UI kit.',
+	},
+	{
+		title: 'Honest content, real words',
+		tag: 'Voice',
+		body: 'No lorem ipsum, no “empower your digital journey”. Short ledes, numbered sections, real labels — the anti-AI-slop rule.',
+	},
+	{
+		title: 'Motion with a job',
+		tag: 'Motion',
+		body: 'Reveals, feedback, arrows: transform and opacity only, 180–950ms, eased. Everything stops under prefers-reduced-motion.',
+	},
+	{
+		title: 'Tokens, not opinions',
+		tag: 'System',
+		body: 'Every value lives in tokens.css. Change --signal once and the whole site changes — consistency becomes automatic.',
+	},
+];
+
+const rules = {
+	default: [
+		'Purple gradient hero on near-black',
+		'Pure #fff on pure #000',
+		'Rounded pill buttons everywhere',
+		'Six border radii, five shadows',
+		'Three accent colours fighting',
+		'A stock photo for every section',
+	],
+	deliberate: [
+		'Warm paper #f3efe4 + ink #13120e',
+		'One rust accent, under 5% of pixels',
+		'Square corners + one hard shadow style',
+		'Hairline rules doing the dividing',
+		'A three-family type hierarchy',
+		'Space, type and real words',
+	],
+};
+
+const inside = [
+	{
+		n: '02',
+		title: 'Foundations',
+		href: href('foundations'),
+		body: 'Colour (9 tokens), three typefaces, the fluid scale, spacing, grid, shape and motion — with contrast numbers and the reasoning.',
+	},
+	{
+		n: '03',
+		title: 'Components',
+		href: href('components'),
+		body: 'Sixteen live components with copyable HTML: buttons, cards, ledgers, lists, chips, forms, progress, code card, callouts, stats.',
+	},
+	{
+		n: '04',
+		title: 'Presets',
+		href: href('themes'),
+		body: '10 complete UI/UX directions — editorial, terminal, swiss, nordic, brutalist, glass, luxury, pastel, blueprint, retro. Search, open one, copy its tokens.',
+	},
+	{
+		n: '05',
+		title: 'Use it',
+		href: href('use'),
+		body: 'Download tokens, CSS, fonts and JS — or follow the five-step install for plain HTML or Astro + Tailwind.',
+	},
+];
+
+const paletteStrip = [
+	['#f3efe4', 'paper'],
+	['#e9e3d2', 'paper-2'],
+	['#cbc2ac', 'rule'],
+	['#655f50', 'ink-3'],
+	['#3c3930', 'ink-2'],
+	['#13120e', 'ink'],
+	['#c43d12', 'signal'],
+	['#9a2f0b', 'signal-2'],
+	['#ff7a4d', 'ember'],
+];
+
+const heroStats = [
+	['09', 'colours'],
+	['03', 'typefaces'],
+	['16', 'components'],
+	['10', 'presets'],
+];
+
+const tape = [
+	'Paper #f3efe4',
+	'Ink #13120e',
+	'Signal #c43d12',
+	'1px hairlines',
+	'0px radius',
+	'8px 8px 0 ink',
+	'Instrument Serif',
+	'Instrument Sans',
+	'JetBrains Mono',
+	'Tap a swatch to copy',
+];
+---
+
+<Base title="The Editorial Kit — paper, ink & one signal colour" description={site.description}>
+	<KitTabs current="overview" />
+
+	<section class="shell pt-8 sm:pt-10">
+		<p class="label fade-up flex items-center gap-3" style="--d: 20ms">
+			<span class="h-1.5 w-1.5 bg-signal" aria-hidden="true"></span>
+			UI/UX system · v1.0 — reusable kit
+		</p>
+
+		<div class="mt-5 grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-8">
+			<div class="lg:col-span-7">
+				<h1 class="display">
+					<span class="line-mask"><span class="line-inner">Paper, ink, and</span></span>
+					<span class="line-mask"><em class="line-inner accent" style="--d: 160ms">one signal colour.</em></span>
+				</h1>
+				<p class="lede fade-up mt-6" style="--d: 300ms">
+					The design system behind The Senior Track, packaged to reuse: tokens, three self-hosted typefaces,
+					sixteen components, motion helpers and ten complete preset themes — each one a full UI/UX direction you
+					can copy or download in a click.
+				</p>
+				<div class="fade-up mt-7 flex flex-wrap items-center gap-x-7 gap-y-4" style="--d: 400ms">
+					<a class="btn" href={href('foundations')}>
+						Explore the foundations
+						<span class="arrow-move" aria-hidden="true">→</span>
+					</a>
+					<a class="glink ulink text-[0.95rem]" href={href('themes')}>
+						Browse 10 presets
+						<span class="arrow-move" aria-hidden="true">→</span>
+					</a>
+				</div>
+
+				<dl class="fade-up mt-9 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-rule pt-6 sm:grid-cols-4" style="--d: 480ms">
+					{
+						heroStats.map(([value, label]) => (
+							<div>
+								<dt class="label">{label}</dt>
+								<dd class="mt-1.5 font-display text-[2.1rem] leading-none tracking-[-0.01em]">{value}</dd>
+							</div>
+						))
+					}
+				</dl>
+			</div>
+
+			<div class="fade-up lg:col-span-5" style="--d: 300ms">
+				<div class="border border-ink bg-paper-2 p-2 shadow-[8px_8px_0_0_var(--ink)] sm:p-3">
+					<div class="flex items-center justify-between gap-3 px-1 pb-2">
+						<p class="label">Live specimen — switch preset</p>
+						<p class="label">4 featured / 10</p>
+					</div>
+					<div class="grid">
+						{
+							heroPresets.map((theme, i) => (
+								<div class={i === 0 ? '' : 'is-hidden'} data-hero-panel={theme.id}>
+									<ThemePreview theme={theme} size="mini" />
+									<div class="flex flex-wrap items-center gap-1.5 px-0.5 pb-0.5 pt-2.5">
+										<button type="button" class="mini-btn" data-copy-value={presetCss(theme)}>
+											Copy CSS
+										</button>
+										<button type="button" class="mini-btn" data-copy-value={fontSetup(theme)}>
+											Copy fonts
+										</button>
+										<a class="mini-btn" href={href(`themes/${theme.id}`)}>
+											Open preset →
+										</a>
+									</div>
+								</div>
+							))
+						}
+					</div>
+				</div>
+				<div class="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Preview a preset">
+					{
+						heroPresets.map((theme, i) => (
+							<button
+								type="button"
+								class="chip"
+								data-hero-preset={theme.id}
+								aria-pressed={i === 0 ? 'true' : 'false'}
+							>
+								<span class="num">{theme.num}</span>
+								{theme.name === 'Neo-Brutalist Pop' ? 'Brutalist Pop' : theme.name}
+							</button>
+						))
+					}
+				</div>
+				<p class="small mt-2">
+					Real HTML and real fonts, not a screenshot — <a class="ulink" href={href('themes')}>see all 10 presets</a>.
+				</p>
+			</div>
+		</div>
+
+		<!-- Interactive palette: tap any swatch to copy its hex -->
+		<div class="mt-12" data-reveal>
+			<div class="flex items-baseline justify-between gap-4">
+				<p class="label">The palette — tap a swatch to copy</p>
+				<p class="label">9 tokens</p>
+			</div>
+			<ul class="mt-3 grid grid-cols-3 gap-px border border-rule bg-rule sm:grid-cols-9">
+				{
+					paletteStrip.map(([hex, name]) => (
+						<li class="bg-paper">
+							<button
+								type="button"
+								class="block w-full text-left"
+								data-copy-value={hex}
+								aria-label={`Copy ${name} ${hex}`}
+							>
+								<span class="block h-14 sm:h-16" style={`background:${hex}`} aria-hidden="true" />
+								<span class="block px-2 py-2">
+									<span class="label block">{name}</span>
+									<span class="mt-0.5 block font-mono text-[0.62rem] u-ink-3">{hex}</span>
+								</span>
+							</button>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
+
+	<!-- Kinetic specimen tape -->
+	<div class="tape mt-10" aria-hidden="true">
+		<div class="tape-track">
+			{
+				[0, 1].map((copy) => (
+					<div class="tape-group">
+						{tape.map((item) => (
+							<span>{item}</span>
+						))}
+					</div>
+				))
+			}
+		</div>
+	</div>
+
+	<!-- 01 Why -->
+	<section class="shell mt-20 sm:mt-28">
+		<header data-reveal>
+			<p class="ledger"><span>01</span><span class="ledger-line"></span><span>Why it reads as professional</span></p>
+			<h2 class="h2 mt-5">Nine decisions that make it <em class="accent">look expensive.</em></h2>
+			<p class="lede mt-5">
+				None of these is a trick. Each one removes noise and makes the remaining decisions obvious.
+			</p>
+		</header>
+
+		<div class="mt-10 grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-3" data-reveal-group>
+			{
+				principles.map((principle, i) => {
+					const dark = i === principles.length - 1;
+					return (
+						<article
+							class:list={[
+								'p-6 transition-colors duration-200',
+								dark ? 'bg-ink' : 'bg-paper hover:bg-paper-2',
+							]}
+						>
+							<div class="flex items-baseline justify-between gap-3">
+								<span class:list={['label', dark && 'u-paper-60']}>{String(i + 1).padStart(2, '0')}</span>
+								<span class:list={['label', dark && 'u-paper-60']}>{principle.tag}</span>
+							</div>
+							<h3 class:list={['h3 mt-4', dark && 'u-paper']}>{principle.title}</h3>
+							<p class={dark ? 'mt-2.5 text-[1rem] leading-[1.65] u-paper-60' : 'body mt-2.5'}>{principle.body}</p>
+						</article>
+					);
+				})
+			}
+		</div>
+	</section>
+
+	<!-- 02 House rules — inverted band for rhythm and accent scarcity -->
+	<section class="mt-20 bg-ink text-paper sm:mt-28">
+		<div class="shell py-16 sm:py-20">
+			<header data-reveal>
+				<p class="ledger u-paper-60">
+					<span>02</span><span class="ledger-line"></span><span>Default output vs built on purpose</span>
+				</p>
+				<h2 class="h2 mt-5">Same page, <em class="italic" style="color: var(--ember)">two different worlds.</em></h2>
+			</header>
+
+			<div class="mt-9 grid gap-x-10 gap-y-8 md:grid-cols-2" data-reveal-group>
+				<div>
+					<p class="label u-paper-60">Default output</p>
+					<ul class="mt-4 border-t border-paper/25">
+						{
+							rules.default.map((item) => (
+								<li class="border-b border-paper/15 py-3.5 text-[0.97rem] text-paper/55">
+									<span class="mr-3 font-mono text-xs text-paper/35" aria-hidden="true">—</span>
+									{item}
+								</li>
+							))
+						}
+					</ul>
+				</div>
+				<div>
+					<p class="label" style="color: var(--ember)">Built on purpose</p>
+					<ul class="mt-4 border-t border-paper/30">
+						{
+							rules.deliberate.map((item) => (
+								<li class="border-b border-paper/20 py-3.5 text-[0.97rem] text-paper">
+									<span class="mr-3 font-mono text-xs" style="color: var(--ember)" aria-hidden="true">→</span>
+									{item}
+								</li>
+							))
+						}
+					</ul>
+				</div>
+			</div>
+
+			<p class="small mt-10 u-paper-60">
+				That is the whole idea: a small set of rules, applied without exceptions, on every page.
+			</p>
+		</div>
+	</section>
+
+	<!-- 03 What's inside -->
+	<section class="shell mt-20 sm:mt-28">
+		<header data-reveal>
+			<p class="ledger"><span>03</span><span class="ledger-line"></span><span>What’s inside</span></p>
+			<h2 class="h2 mt-5">Everything documented.</h2>
+			<p class="lede mt-5">Four sections, zero mystery — every token, class, snippet and rule lives on one static site.</p>
+		</header>
+
+		<div class="mt-8 grid gap-4 sm:grid-cols-2" data-reveal-group>
+			{
+				inside.map((item) => (
+					<a class="source-card" href={item.href}>
+						<span class="flex items-center justify-between">
+							<span class="label">Section</span>
+							<span class="arrow-move font-mono text-sm" aria-hidden="true">
+								→
+							</span>
+						</span>
+						<span class="title">{item.title}</span>
+						<span class="note">{item.body}</span>
+					</a>
+				))
+			}
+		</div>
+	</section>
+
+	<!-- 04 Live example -->
+	<section class="shell mt-20 sm:mt-28">
+		<div class="card-strong" data-reveal>
+			<div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+				<div class="lg:col-span-8">
+					<p class="ledger"><span>04</span><span class="ledger-line"></span><span>Seen in the wild</span></p>
+					<h2 class="h2 mt-4">The Senior Track is built <em class="accent">with this kit.</em></h2>
+					<p class="body mt-3">
+						Sixteen learning tracks, the same paper palette, the same type pairing and motion — proof the system
+						holds up across a real product. Every preset on this site is also a real, complete direction you can
+						copy in one click.
+					</p>
+				</div>
+				<div class="flex flex-wrap gap-4 lg:col-span-4 lg:justify-end">
+					<a class="btn" href={site.demo} target="_blank" rel="noopener">
+						See it live
+						<span class="arrow-move" aria-hidden="true">↗</span>
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+</Base>

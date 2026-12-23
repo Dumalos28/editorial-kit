@@ -1,0 +1,22 @@
+{
+  "name": "the-editorial-kit",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Editorial Kit — a reusable UI/UX system: paper, ink, hairlines and one signal colour.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "publish": "node ./scripts/publish.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}

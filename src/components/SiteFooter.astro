@@ -1,0 +1,52 @@
+---
+import { href } from '../lib/url';
+import { site } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 border-t border-ink pt-10 pb-10 sm:mt-32">
+	<div class="shell">
+		<div class="grid gap-9 md:grid-cols-12" data-reveal>
+			<div class="md:col-span-5">
+				<p class="label">The rule</p>
+				<p class="mt-3 max-w-[28ch] font-display text-[clamp(1.6rem,3.2vw,2.35rem)] leading-[1.08] tracking-[-0.01em]">
+					Paper, ink, one accent — and every element earns its place.
+				</p>
+			</div>
+
+			<nav class="md:col-span-3 md:col-start-7" aria-label="Footer">
+				<p class="label">Kit</p>
+				<ul class="mt-3 text-[0.95rem]">
+					<li><a class="ulink inline-block py-1.5" href={href('foundations')}>Foundations</a></li>
+					<li><a class="ulink inline-block py-1.5" href={href('components')}>Components</a></li>
+					<li><a class="ulink inline-block py-1.5" href={href('themes')}>Presets · {10} styles</a></li>
+					<li><a class="ulink inline-block py-1.5" href={href('use')}>Download &amp; use</a></li>
+				</ul>
+			</nav>
+
+			<div class="md:col-span-3">
+				<p class="label">Live examples</p>
+				<ul class="mt-3 text-[0.95rem]">
+					<li>
+						<a class="glink py-1.5" href={site.demo} target="_blank" rel="noopener">
+							<span class="ulink">The Senior Track</span>
+							<span class="arrow-move text-xs u-ink-3" aria-hidden="true">↗</span>
+						</a>
+					</li>
+					<li>
+						<a class="glink py-1.5" href={site.repo} target="_blank" rel="noopener">
+							<span class="ulink">Source on GitHub</span>
+							<span class="arrow-move text-xs u-ink-3" aria-hidden="true">↗</span>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="mt-10 flex flex-col gap-2 border-t border-rule pt-5 sm:flex-row sm:items-center sm:justify-between">
+			<p class="label">© {year} {site.name} · kept by {site.author}</p>
+			<p class="label">Instrument Serif · Instrument Sans · JetBrains Mono · no trackers</p>
+		</div>
+	</div>
+</footer>

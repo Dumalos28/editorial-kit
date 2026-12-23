@@ -1,0 +1,49 @@
+/* ──────────────────────────────────────────────────────────────────────────
+   The Editorial Kit — Tailwind CSS v4 theme snippet
+   Paste this block into the CSS file where you write `@import "tailwindcss";`
+   (or into your own theme file imported after it). Then you can use utilities
+   like bg-paper, text-ink-2, border-rule, text-signal, font-display, font-mono,
+   ease-out-soft.
+
+   Fonts: either copy kit/fonts.css + kit/fonts/ into your public folder, or:
+     npm i @fontsource/instrument-serif @fontsource-variable/instrument-sans
+           @fontsource-variable/jetbrains-mono
+     and import them once in your layout:
+       import '@fontsource/instrument-serif/400.css';
+       import '@fontsource/instrument-serif/400-italic.css';
+       import '@fontsource-variable/instrument-sans';
+       import '@fontsource-variable/jetbrains-mono';
+   ────────────────────────────────────────────────────────────────────────── */
+
+@theme {
+	--font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+	--font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+	--font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+	--color-paper: #f3efe4;
+	--color-paper-2: #e9e3d2;
+	--color-ink: #13120e;
+	--color-ink-2: #3c3930;
+	--color-ink-3: #655f50;
+	--color-rule: #cbc2ac;
+	--color-signal: #c43d12;
+	--color-signal-2: #9a2f0b;
+	--color-ember: #ff7a4d;
+
+	--ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+	--ease-out-back: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+/* Extras that make the Tailwind utilities feel like the kit (optional): */
+@layer base {
+	body {
+		background: var(--color-paper);
+		color: var(--color-ink);
+		font-family: var(--font-sans);
+		-webkit-font-smoothing: antialiased;
+	}
+	::selection {
+		background: var(--color-signal);
+		color: var(--color-paper);
+	}
+}

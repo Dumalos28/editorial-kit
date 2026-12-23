@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+import BaseHead from '../components/BaseHead.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { asset } from '../lib/url';
+
+interface Props {
+	title: string;
+	description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={title} description={description} />
+
+		<!-- The reusable kit, loaded exactly as documented on /use -->
+		<link rel="stylesheet" href={asset('kit/fonts.css')} />
+		<link rel="stylesheet" href={asset('kit/tokens.css')} />
+		<link rel="stylesheet" href={asset('kit/editorial.css')} />
+
+		<script is:inline src={asset('kit/editorial.js')} defer></script>
+		<slot name="head" />
+	</head>
+	<body>
+		<a class="skip-link" href="#main">Skip to content</a>
+		<div class="grain" aria-hidden="true"></div>
+		<div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+
+		<SiteHeader />
+
+		<main id="main" tabindex="-1">
+			<slot />
+		</main>
+
+		<SiteFooter />
+
+		<script>
+			import '../scripts/showcase';
+		</script>
+	</body>
+</html>

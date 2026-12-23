@@ -1,0 +1,389 @@
+@import "tailwindcss";
+
+/* Tailwind theme mirrors kit/tokens.css so utilities like bg-paper, text-ink-2,
+   border-rule, font-display, ease-out-soft work in the showcase pages. */
+@theme {
+	--font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+	--font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+	--color-paper: #f3efe4;
+	--color-paper-2: #e9e3d2;
+	--color-ink: #13120e;
+	--color-ink-2: #3c3930;
+	--color-ink-3: #655f50;
+	--color-rule: #cbc2ac;
+	--color-signal: #c43d12;
+	--color-signal-2: #9a2f0b;
+	--color-ember: #ff7a4d;
+
+	--breakpoint-xs: 30rem;
+
+	--ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+	--ease-out-back: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+/* ── Showcase-only classes (the reusable system lives in /kit/editorial.css) ── */
+
+[hidden],
+.is-hidden {
+	display: none !important;
+}
+
+[id] {
+	scroll-margin-top: 5.5rem;
+}
+
+/* Section tabs (Overview / Foundations / Components / Presets / Use it) */
+.kit-tabs {
+	border-bottom: 1px solid var(--rule);
+}
+
+.kit-tabs-scroll {
+	display: flex;
+	gap: 1.5rem;
+	overflow-x: auto;
+	scrollbar-width: none;
+	margin-inline: calc(var(--gutter) * -1);
+	padding-inline: var(--gutter);
+	-webkit-mask-image: linear-gradient(to right, transparent 0, #000 1.2rem, #000 calc(100% - 2rem), transparent 100%);
+	mask-image: linear-gradient(to right, transparent 0, #000 1.2rem, #000 calc(100% - 2rem), transparent 100%);
+}
+
+.kit-tabs-scroll::-webkit-scrollbar {
+	display: none;
+}
+
+.kit-tab {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 0.45rem;
+	padding: 0.9rem 0;
+	border-bottom: 2px solid transparent;
+	margin-bottom: -1px;
+	font-size: 0.875rem;
+	color: var(--ink-2);
+	white-space: nowrap;
+	transition: color 180ms ease, border-color 180ms ease;
+}
+
+.kit-tab:hover {
+	color: var(--ink);
+}
+
+.kit-tab[aria-current="page"] {
+	color: var(--ink);
+	border-bottom-color: var(--signal);
+}
+
+.kit-tab .n {
+	font-family: var(--font-mono);
+	font-size: 0.62rem;
+	letter-spacing: 0.08em;
+	color: var(--ink-3);
+}
+
+@media (pointer: coarse) {
+	.kit-tab {
+		padding-block: 1rem;
+	}
+}
+
+/* Small utility buttons: copy a value, download a file */
+.mini-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.35rem;
+	border: 1px solid var(--rule);
+	background: var(--paper);
+	padding: 0.4rem 0.6rem;
+	font-family: var(--font-mono);
+	font-size: 0.62rem;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	line-height: 1.3;
+	text-transform: uppercase;
+	color: var(--ink-2);
+	cursor: pointer;
+	transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+}
+
+.mini-btn:hover {
+	border-color: var(--ink);
+	background: var(--paper-2);
+	color: var(--ink);
+}
+
+.mini-btn[data-copied] {
+	background: var(--ink);
+	border-color: var(--ink);
+	color: var(--paper);
+}
+
+@media (pointer: coarse) {
+	.mini-btn {
+		min-height: 2.75rem;
+		padding-inline: 0.8rem;
+	}
+}
+
+/* Copy button inside code blocks */
+.copy-btn {
+	border: 1px solid rgba(243, 239, 228, 0.25);
+	background: transparent;
+	padding: 0.35rem 0.6rem;
+	font-family: var(--font-mono);
+	font-size: 0.62rem;
+	font-weight: 500;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: rgba(243, 239, 228, 0.78);
+	cursor: pointer;
+	transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.copy-btn:hover {
+	background: var(--paper);
+	border-color: var(--paper);
+	color: var(--ink);
+}
+
+.copy-btn[data-copied] {
+	background: var(--signal);
+	border-color: var(--signal);
+	color: var(--paper);
+}
+
+@media (pointer: coarse) {
+	.copy-btn {
+		min-height: 2.75rem;
+		padding-inline: 0.85rem;
+	}
+}
+
+/* Tiny syntax tint inside code blocks */
+.hl-c {
+	color: rgba(243, 239, 228, 0.46);
+}
+
+.hl-s {
+	color: #ffd7a8;
+}
+
+/* Kinetic specimen tape — a scrolling strip of mono facts */
+.tape {
+	overflow: hidden;
+	border-top: 1px solid var(--rule);
+	border-bottom: 1px solid var(--rule);
+}
+
+.tape-track {
+	display: flex;
+	width: max-content;
+}
+
+.tape-group {
+	display: flex;
+	align-items: center;
+	flex: none;
+	padding-block: 0.85rem;
+	font-family: var(--font-mono);
+	font-size: 0.68rem;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--ink-2);
+}
+
+.tape-group span {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding-right: 2.2rem;
+	white-space: nowrap;
+}
+
+.tape-group span::before {
+	content: "/";
+	color: var(--signal);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.tape-track {
+		animation: tape-scroll 44s linear infinite;
+	}
+
+	.tape:hover .tape-track {
+		animation-play-state: paused;
+	}
+}
+
+@keyframes tape-scroll {
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tape {
+		overflow-x: auto;
+	}
+}
+
+/* Showcase code blocks reuse .code-card from the kit without the big shadow */
+.codeblock.code-card {
+	box-shadow: none;
+}
+
+.codeblock .code-body {
+	max-height: 28rem;
+}
+
+/* Live demo canvas */
+.demo-canvas {
+	border: 1px solid var(--rule);
+	background: var(--paper);
+	padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.demo-canvas.is-dark {
+	background: var(--ink);
+	border-color: var(--ink);
+}
+
+/* Colour swatches on /foundations and preset pages */
+.swatch {
+	display: flex;
+	flex-direction: column;
+	border: 1px solid var(--rule);
+	background: var(--paper);
+}
+
+.swatch-block {
+	height: 5.25rem;
+	border-bottom: 1px solid var(--rule);
+}
+
+.swatch-info {
+	padding: 0.7rem 0.8rem;
+}
+
+/* Preset gallery cards */
+.preset-card {
+	display: flex;
+	flex-direction: column;
+	border: 1px solid var(--rule);
+	background: var(--paper);
+	transition:
+		transform 300ms var(--ease-out-soft),
+		box-shadow 300ms var(--ease-out-soft),
+		border-color 200ms ease;
+}
+
+.preset-card:hover {
+	transform: translateY(-3px);
+	border-color: var(--ink);
+	box-shadow: var(--shadow-sm);
+}
+
+.preset-preview {
+	background: var(--paper-2);
+	padding: 0.85rem;
+	border-bottom: 1px solid var(--rule);
+	overflow: hidden;
+}
+
+/* Filter chips use aria-pressed, active looks like the dark chip */
+.chip[aria-pressed="true"] {
+	background: var(--ink);
+	border-color: var(--ink);
+	color: var(--paper);
+}
+
+.chip[aria-pressed="true"] .num {
+	color: var(--signal);
+	opacity: 1;
+}
+
+/* Preset search field — boxed instead of underlined, 16px so Android does not zoom */
+.search-input {
+	width: 100%;
+	border: 1px solid var(--rule);
+	background: var(--paper);
+	padding: 0.85rem 1rem;
+	font-size: 1rem;
+	line-height: 1.4;
+	color: var(--ink);
+	border-radius: 0;
+	transition: border-color 180ms ease;
+}
+
+.search-input::placeholder {
+	color: var(--ink-3);
+	opacity: 0.8;
+}
+
+.search-input:hover {
+	border-color: var(--ink-3);
+}
+
+.search-input:focus {
+	outline: none;
+	border-color: var(--ink);
+	box-shadow: 0 0 0 1px var(--ink);
+}
+
+/* Replay buttons for the motion demos */
+.replay-btn {
+	border: 1px solid var(--rule);
+	background: var(--paper);
+	padding: 0.45rem 0.7rem;
+	font-family: var(--font-mono);
+	font-size: 0.62rem;
+	font-weight: 500;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--ink-2);
+	cursor: pointer;
+	transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+}
+
+.replay-btn:hover {
+	border-color: var(--ink);
+	background: var(--paper-2);
+	color: var(--ink);
+}
+
+@media (pointer: coarse) {
+	.replay-btn {
+		min-height: 2.75rem;
+	}
+}
+
+/* Motion demo boxes: animations only play when .play is set by JS */
+.demo-anim .line-inner {
+	animation: none !important;
+}
+
+.demo-anim.play .line-inner {
+	animation: line-rise 950ms var(--ease-out-soft) both !important;
+	animation-delay: var(--d, 0ms) !important;
+}
+
+.demo-anim .fade-up {
+	animation: none !important;
+	opacity: 1;
+}
+
+.demo-anim.play .fade-up {
+	animation: fade-up 820ms var(--ease-out-soft) both !important;
+	animation-delay: var(--d, 0ms) !important;
+}
+
+.demo-anim .arrow-move {
+	transition: transform 260ms var(--ease-out-soft);
+}
+
+.demo-anim.play .arrow-move {
+	transform: translateX(0.45rem);
+}

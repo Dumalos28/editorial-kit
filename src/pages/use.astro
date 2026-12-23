@@ -1,0 +1,329 @@
+---
+import Base from '../layouts/Base.astro';
+import KitTabs from '../components/KitTabs.astro';
+import CodeBlock from '../components/CodeBlock.astro';
+import { href, asset } from '../lib/url';
+import { site } from '../data/site';
+import { themes } from '../data/themes';
+
+export const prerender = true;
+
+const headSnippet = `<meta name="theme-color" content="#f3efe4">
+<meta name="color-scheme" content="light">
+
+<link rel="stylesheet" href="kit/fonts.css">
+<link rel="stylesheet" href="kit/tokens.css">
+<link rel="stylesheet" href="kit/editorial.css">
+<script src="kit/editorial.js" defer></script>`;
+
+const htmlSnippet = `<header class="site-header">
+  <div class="shell" style="display:flex; justify-content:space-between; padding-block:.9rem">
+    <strong>Your Name</strong>
+    <nav><a class="ulink" href="#work">Work</a></nav>
+  </div>
+</header>
+
+<main class="shell">
+  <p class="label">Portfolio — 2026</p>
+  <h1 class="display u-mt-4">
+    <span class="line-mask"><span class="line-inner">Good work</span></span>
+    <span class="line-mask"><em class="line-inner accent" style="--d:160ms">needs a point of view.</em></span>
+  </h1>
+  <p class="lede u-mt-6">One or two sentences about what you do.</p>
+  <a class="btn u-mt-8" href="#work">See the work <span class="arrow-move" aria-hidden="true">→</span></a>
+</main>`;
+
+const astroSnippet = `# 1. New Astro project (or use your own)
+npm create astro@latest my-site
+
+# 2. Tailwind CSS v4 + the official Vite plugin
+npx astro add tailwind
+
+# 3. Fonts via Fontsource (instead of copying the woff2 files)
+npm i @fontsource/instrument-serif @fontsource-variable/instrument-sans @fontsource-variable/jetbrains-mono
+
+# 4. Copy kit/tailwind-v4-theme.css into src/styles/ and import it in your global CSS:
+#    @import "tailwindcss";
+#    @import "./tailwind-v4-theme.css";
+# 5. Copy kit/editorial.css + kit/editorial.js into public/kit/ and link them in your layout.`;
+
+const presetUsage = `/* 1. Download the preset .css (or paste its contents) and import it */
+@import url('./neon-terminal.css');
+
+/* 2. Use its variables anywhere in your CSS */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+h1 {
+  font-family: var(--font-display);
+  color: var(--accent);
+  font-weight: 700;
+}`;
+
+const checklist = [
+	'Colour: only tokens — no raw hex outside tokens.css.',
+	'One accent colour, under ~5% of pixels. No gradients, no stock photos.',
+	'Paper and ink — never pure #fff or #000.',
+	'Type: serif display, sans body, mono labels; one italic accent word per heading.',
+	'Headings ≤ 12 words, lede ≤ 2 sentences, body measure ≤ 66ch.',
+	'Contrast ≥ 4.5:1 for normal text (the kit’s pairs are all checked).',
+	'focus-visible on every link, button and field.',
+	'Tap targets ≥ 44px on touch devices; inputs at 16px so Android does not zoom.',
+	'prefers-reduced-motion: reveals and animations off, page fully readable.',
+	'No overflow at 360px; real words and real numbers — no placeholder copy.',
+];
+
+const files = [
+	{ name: 'editorial-kit.zip', desc: 'Everything in the kit folder, zipped — the fastest way to start.', href: asset('kit/editorial-kit.zip'), download: true },
+	{ name: 'tokens.css', desc: 'All design tokens as CSS custom properties: colour, type, space, shape, motion.', href: asset('kit/tokens.css'), download: true },
+	{ name: 'fonts.css', desc: '@font-face rules for the five self-hosted woff2 files.', href: asset('kit/fonts.css'), download: true },
+	{ name: 'editorial.css', desc: 'Reset, typography, 16 components, motion and accessibility helpers.', href: asset('kit/editorial.css'), download: true },
+	{ name: 'editorial.js', desc: 'Optional vanilla JS: header state, reading progress, reveals, typewriter, copy, toggles.', href: asset('kit/editorial.js'), download: true },
+	{ name: 'tailwind-v4-theme.css', desc: 'The same tokens as a Tailwind v4 @theme block.', href: asset('kit/tailwind-v4-theme.css'), download: true },
+	{ name: 'starter.html', desc: 'Complete ready-to-edit page built with the kit.', href: asset('kit/starter.html'), download: true, live: true },
+	{ name: 'cheatsheet.md', desc: 'One-page reference: tokens, classes, snippets, the 10 rules.', href: asset('kit/cheatsheet.md'), download: true },
+	{ name: 'favicon.svg', desc: 'The kit mark — swap the letter for yours.', href: asset('kit/favicon.svg'), download: true },
+	{ name: 'README.md', desc: 'What each file is and the quick-start steps.', href: asset('kit/README.md'), download: true },
+	{ name: 'LICENSE.txt', desc: 'Free to use, copy, modify and ship — fonts under SIL OFL 1.1.', href: asset('kit/LICENSE.txt'), download: true },
+];
+
+const fontFiles = [
+	{ file: 'instrument-serif-latin-400-normal.woff2', label: 'Instrument Serif · Regular' },
+	{ file: 'instrument-serif-latin-400-italic.woff2', label: 'Instrument Serif · Italic' },
+	{ file: 'instrument-sans-latin-wght-normal.woff2', label: 'Instrument Sans · Variable' },
+	{ file: 'instrument-sans-latin-wght-italic.woff2', label: 'Instrument Sans · Variable Italic' },
+	{ file: 'jetbrains-mono-latin-wght-normal.woff2', label: 'JetBrains Mono · Variable' },
+];
+---
+
+<Base
+	title="Use it — downloads & install · The Editorial Kit"
+	description="Download The Editorial Kit: tokens.css, fonts, editorial.css, editorial.js, a Tailwind v4 theme, a starter page, 10 preset CSS files and a cheat sheet — with copyable install steps."
+>
+	<KitTabs current="use" />
+
+	<section class="shell pt-10 sm:pt-14">
+		<p class="label fade-up flex items-center gap-3" style="--d: 20ms">
+			<span class="h-1.5 w-1.5 bg-signal" aria-hidden="true"></span>
+			05 — Use it
+		</p>
+		<h1 class="h1 mt-5">
+			<span class="line-mask"><span class="line-inner">Take the kit.</span></span>
+			<span class="line-mask"><em class="line-inner accent" style="--d: 150ms">Ship in an afternoon.</em></span>
+		</h1>
+		<p class="lede fade-up mt-6" style="--d: 300ms">
+			No build step, no framework, no dependencies. Download the zip or individual files, copy the snippets below, and
+			paste the HTML that is already on the Components page.
+		</p>
+
+		<div class="fade-up mt-7 flex flex-wrap items-center gap-x-5 gap-y-3" style="--d: 400ms">
+			<a class="btn" href={asset('kit/editorial-kit.zip')} download>
+				Download the whole kit (.zip)
+				<span aria-hidden="true">↓</span>
+			</a>
+			<a class="glink ulink text-[0.95rem]" href={site.repo} target="_blank" rel="noopener">
+				View source on GitHub
+				<span class="arrow-move" aria-hidden="true">↗</span>
+			</a>
+			<a class="glink ulink text-[0.95rem]" href={asset('kit/starter.html')} target="_blank" rel="noopener">
+				Open starter.html live
+				<span class="arrow-move" aria-hidden="true">↗</span>
+			</a>
+		</div>
+	</section>
+
+	<!-- 01 Files -->
+	<section class="shell mt-16 sm:mt-20">
+		<header data-reveal>
+			<p class="ledger"><span>01</span><span class="ledger-line"></span><span>Get the files</span></p>
+			<h2 class="h2 mt-4">Every file, <em class="accent">one tap to download.</em></h2>
+		</header>
+
+		<ul class="mt-6 grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-3" data-reveal-group>
+			{
+				files.map((file) => (
+					<li class="flex flex-col bg-paper p-5">
+						<p class="font-mono text-[0.8rem]">{file.name}</p>
+						<p class="mt-2 flex-1 text-[0.9rem] leading-relaxed u-ink-2">{file.desc}</p>
+						<div class="mt-4 flex flex-wrap gap-2">
+							<a class="mini-btn" href={file.href} download={file.download ? '' : undefined}>
+								Download <span aria-hidden="true">↓</span>
+							</a>
+							{file.live && (
+								<a class="mini-btn" href={file.href} target="_blank" rel="noopener">
+									Open live <span aria-hidden="true">↗</span>
+								</a>
+							)}
+						</div>
+					</li>
+				))
+			}
+		</ul>
+
+		<div class="mt-8" data-reveal>
+			<p class="ledger"><span>Fonts</span><span class="ledger-line"></span><span>Self-hosted woff2 · SIL OFL 1.1</span></p>
+			<h3 class="h3 mt-3">Download the typefaces.</h3>
+			<p class="small mt-2">
+				Or just copy <a class="ulink" href={asset('kit/fonts.css')} download>fonts.css</a> and the <code class="font-mono text-[0.85em]">fonts/</code> folder from the zip —
+				the stylesheet already points at these files.
+			</p>
+			<ul class="mt-4 grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-3">
+				{
+					fontFiles.map((font) => (
+						<li class="flex flex-wrap items-center justify-between gap-3 bg-paper p-4">
+							<span class="text-[0.92rem]">{font.label}</span>
+							<a class="mini-btn" href={asset(`kit/fonts/${font.file}`)} download aria-label={`Download ${font.label}`}>
+								.woff2 <span aria-hidden="true">↓</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
+
+	<!-- 02 Plain HTML -->
+	<section class="shell mt-20 sm:mt-28">
+		<header data-reveal>
+			<p class="ledger"><span>02</span><span class="ledger-line"></span><span>Plain HTML</span></p>
+			<h2 class="h2 mt-4">Five steps, <em class="accent">no build tools.</em></h2>
+		</header>
+
+		<div class="mt-8 grid gap-8 lg:grid-cols-12">
+			<div class="lg:col-span-5" data-reveal>
+				<ol class="steps">
+					<li>
+						<h3>Download the zip and unzip it</h3>
+						<p>You get a <code class="font-mono text-[0.85em]">kit/</code> folder with everything inside.</p>
+					</li>
+					<li>
+						<h3>Copy <code class="font-mono text-[0.85em]">kit/</code> beside your HTML</h3>
+						<p>Or copy <code class="font-mono text-[0.85em]">starter.html</code> to <code class="font-mono text-[0.85em]">index.html</code> and edit the words.</p>
+					</li>
+					<li>
+						<h3>Paste the head snippet</h3>
+						<p>Fonts, tokens, components and the optional JS — plus the theme colour for Android Chrome.</p>
+					</li>
+					<li>
+						<h3>Use the classes</h3>
+						<p>Grab any component HTML from the <a class="ulink" href={href('components')}>Components page</a> and paste it in.</p>
+					</li>
+					<li>
+						<h3>Ship it anywhere</h3>
+						<p>GitHub Pages, Netlify, a shared host, any folder — it is plain HTML, CSS and one JS file.</p>
+					</li>
+				</ol>
+			</div>
+			<div class="grid gap-4 lg:col-span-7" data-reveal>
+				<CodeBlock label="index.html — head" code={headSnippet} />
+				<CodeBlock label="starter example — body" code={htmlSnippet} />
+			</div>
+		</div>
+	</section>
+
+	<!-- 03 Astro + Tailwind -->
+	<section class="shell mt-20 sm:mt-28">
+		<header data-reveal>
+			<p class="ledger"><span>03</span><span class="ledger-line"></span><span>Astro + Tailwind v4</span></p>
+			<h2 class="h2 mt-4">If you prefer <em class="accent">utility classes.</em></h2>
+		</header>
+		<div class="mt-8 grid gap-8 lg:grid-cols-12">
+			<div class="lg:col-span-6" data-reveal>
+				<CodeBlock label="terminal" code={astroSnippet} />
+			</div>
+			<div class="lg:col-span-6" data-reveal>
+				<ul class="arrow-list">
+					<li>The kit’s <code class="font-mono text-[0.85em]">tailwind-v4-theme.css</code> gives you <code class="font-mono text-[0.85em]">bg-paper</code>, <code class="font-mono text-[0.85em]">text-ink-2</code>, <code class="font-mono text-[0.85em]">border-rule</code>, <code class="font-mono text-[0.85em]">text-signal</code>, <code class="font-mono text-[0.85em]">font-display</code>, <code class="font-mono text-[0.85em]">ease-out-soft</code> and the rest.</li>
+					<li>For components, link <code class="font-mono text-[0.85em]">editorial.css</code> too — it is the single source of truth for buttons, cards, lists, forms and motion.</li>
+					<li>This showcase site is built that way: Astro + Tailwind v4 + <code class="font-mono text-[0.85em]">kit/tokens.css</code> + <code class="font-mono text-[0.85em]">kit/editorial.css</code> + <code class="font-mono text-[0.85em]">kit/editorial.js</code>.</li>
+					<li>No Tailwind? Ignore this section — plain HTML with the kit’s classes is the default.</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<!-- 04 Preset -->
+	<section class="shell mt-20 sm:mt-28">
+		<header data-reveal>
+			<p class="ledger"><span>04</span><span class="ledger-line"></span><span>Use a preset</span></p>
+			<h2 class="h2 mt-4">Change the whole mood <em class="accent">with one file.</em></h2>
+		</header>
+		<div class="mt-8 grid gap-8 lg:grid-cols-12">
+			<div class="lg:col-span-5" data-reveal>
+				<ol class="steps">
+					<li>
+						<h3>Open the presets</h3>
+						<p>Search or filter on the <a class="ulink" href={href('themes')}>Presets page</a> — {themes.length} directions, each with a live preview.</p>
+					</li>
+					<li>
+						<h3>Copy its CSS or download the file</h3>
+						<p>Every preset page has a <em>Copy</em> button and a <em>Download .css</em> button.</p>
+					</li>
+					<li>
+						<h3>Import it and use the variables</h3>
+						<p><code class="font-mono text-[0.85em]">--bg, --surface, --text, --muted, --border, --accent, --font-display, --radius, --shadow</code>.</p>
+					</li>
+					<li>
+						<h3>Keep the components</h3>
+						<p>Buttons, cards, forms and lists stay the same — only the tokens change, so any preset works with the same HTML.</p>
+					</li>
+				</ol>
+				<div class="mt-6">
+					<a class="btn" href={href('themes')}>Browse presets <span class="arrow-move" aria-hidden="true">→</span></a>
+				</div>
+			</div>
+			<div class="lg:col-span-7" data-reveal>
+				<CodeBlock label="my-site.css" code={presetUsage} />
+			</div>
+		</div>
+	</section>
+
+	<!-- 05 Checklist -->
+	<section class="shell mt-20 sm:mt-28">
+		<header data-reveal>
+			<p class="ledger"><span>05</span><span class="ledger-line"></span><span>Before you ship</span></p>
+			<h2 class="h2 mt-4">The ten-point <em class="accent">check.</em></h2>
+		</header>
+		<div class="mt-8 grid gap-8 lg:grid-cols-12">
+			<ol class="steps lg:col-span-7" data-reveal-group>
+				{
+					checklist.map((item) => (
+						<li>
+							<p class="text-[0.97rem] leading-relaxed">{item}</p>
+						</li>
+					))
+				}
+			</ol>
+			<aside class="lg:col-span-5" data-reveal>
+				<div class="card-strong">
+					<p class="label">Beyond websites</p>
+					<h3 class="h3 mt-3">Systems &amp; game UIs too.</h3>
+					<ul class="arrow-list mt-4">
+						<li><strong>Admin systems:</strong> reuse <code class="font-mono text-[0.85em]">.card</code>, <code class="font-mono text-[0.85em]">.stats</code>, <code class="font-mono text-[0.85em]">.field</code>, <code class="font-mono text-[0.85em]">.steps</code> and hairline tables; keep the shell and spacing.</li>
+						<li><strong>Game menus/HUD:</strong> pick a dark preset (Neon Terminal, Blueprint, Luxury Serif) and reserve <code class="font-mono text-[0.85em]">--accent</code> for health or primary action; use the mono family for numbers.</li>
+						<li><strong>Presentations &amp; docs:</strong> the serif display + mono labels work as a slide system as-is.</li>
+						<li>Always keep contrast ≥ 4.5:1 and the 44px touch target rule — they matter on every screen.</li>
+					</ul>
+				</div>
+			</aside>
+		</div>
+	</section>
+
+	<section class="shell mt-20 sm:mt-28">
+		<div class="card-strong" data-reveal>
+			<div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+				<div class="lg:col-span-8">
+					<p class="ledger"><span>Proof</span><span class="ledger-line"></span><span>Built with this kit</span></p>
+					<h2 class="h2 mt-4">See the system on a real product: <em class="accent">The Senior Track.</em></h2>
+					<p class="body mt-3">Sixteen learning tracks, progress saved in the browser, the same paper, ink and rust palette you just downloaded.</p>
+				</div>
+				<div class="flex flex-wrap gap-4 lg:col-span-4 lg:justify-end">
+					<a class="btn" href={site.demo} target="_blank" rel="noopener">Open live example <span class="arrow-move" aria-hidden="true">↗</span></a>
+				</div>
+			</div>
+		</div>
+	</section>
+</Base>

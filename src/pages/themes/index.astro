@@ -1,0 +1,168 @@
+---
+import Base from '../../layouts/Base.astro';
+import KitTabs from '../../components/KitTabs.astro';
+import ThemePreview from '../../components/ThemePreview.astro';
+import { href } from '../../lib/url';
+import { themes, presetCategories, presetCss, fontSetup } from '../../data/themes';
+
+export const prerender = true;
+
+const categories = [...presetCategories];
+---
+
+<Base
+	title="Presets — 10 UI/UX styles · The Editorial Kit"
+	description="Search 10 complete UI/UX preset themes — editorial, terminal, swiss, nordic, brutalist, glass, luxury, pastel, blueprint, retro. Open one, copy its tokens or download its CSS."
+>
+	<Fragment slot="head">
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	</Fragment>
+
+	<KitTabs current="themes" />
+
+	<section class="shell pt-10 sm:pt-14">
+		<p class="label fade-up flex items-center gap-3" style="--d: 20ms">
+			<span class="h-1.5 w-1.5 bg-signal" aria-hidden="true"></span>
+			04 — Presets
+		</p>
+		<h1 class="h1 mt-5">
+			<span class="line-mask"><span class="line-inner">Ten UI styles.</span></span>
+			<span class="line-mask"><em class="line-inner accent" style="--d: 150ms">Search, open, copy.</em></span>
+		</h1>
+		<p class="lede fade-up mt-6" style="--d: 300ms">
+			Each preset is a complete direction — palette, font pairing, shape rules and full preview. Search by mood or
+			keyword, open the one you like, then copy or download its CSS. No manual hunting.
+		</p>
+
+		<!-- Search + filters -->
+		<div class="mt-8 border border-rule bg-paper-2 p-4 sm:p-5" data-reveal>
+			<div class="flex flex-wrap items-center justify-between gap-2">
+				<label class="label" for="preset-search">Search presets</label>
+				<span class="label">Press <kbd class="border border-rule bg-paper px-1.5 py-0.5 font-mono text-[0.62rem]">/</kbd> to search</span>
+			</div>
+			<div class="mt-2">
+				<input
+					class="search-input"
+					id="preset-search"
+					type="search"
+					placeholder="Try: dark, serif, playful, saas, gold, mono, coffee…"
+					autocomplete="off"
+					data-preset-search
+				/>
+			</div>
+
+			<div class="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by category">
+				{
+					categories.map((category, i) => (
+						<button
+							type="button"
+							class="chip"
+							data-preset-filter={category}
+							aria-pressed={category === 'All' ? 'true' : 'false'}
+						>
+							<span class="num">{String(i).padStart(2, '0')}</span>
+							{category}
+						</button>
+					))
+				}
+				<span class="label u-ink ml-auto" data-preset-count aria-live="polite">
+					{themes.length} of {themes.length} presets
+				</span>
+				<button type="button" class="mini-btn" data-preset-clear hidden>Clear</button>
+			</div>
+		</div>
+
+		<!-- Preset cards -->
+		<ul class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3" data-reveal-group>
+			{
+				themes.map((theme) => {
+					const haystack = [
+						theme.name,
+						theme.category,
+						theme.mood,
+						theme.keywords.join(' '),
+						theme.fontLabel.display,
+						theme.fontLabel.body,
+						theme.fontLabel.mono,
+						theme.bestFor.join(' '),
+						theme.preview.headline,
+						theme.preview.accent,
+					]
+						.join(' ')
+						.toLowerCase();
+					const fontList =
+						theme.fontLabel.display === theme.fontLabel.body
+							? `${theme.fontLabel.display} · ${theme.fontLabel.mono}`
+							: `${theme.fontLabel.display} · ${theme.fontLabel.body} · ${theme.fontLabel.mono}`;
+
+					return (
+						<li data-preset-card data-category={theme.category} data-search={haystack}>
+							<div class="preset-card h-full">
+								<a
+									class="preset-preview block"
+									href={href(`themes/${theme.id}`)}
+									aria-label={`Open ${theme.name} preset`}
+								>
+									<ThemePreview theme={theme} size="mini" />
+								</a>
+								<div class="flex flex-1 flex-col p-4 sm:p-5">
+									<div class="flex items-baseline justify-between gap-3">
+										<span class="label">
+											{theme.num} · {theme.category}
+										</span>
+										<span class="font-mono text-[0.62rem] uppercase tracking-[0.08em] u-ink-3">
+											{theme.fontLabel.display}
+										</span>
+									</div>
+									<a class="group mt-2 block" href={href(`themes/${theme.id}`)}>
+										<span class="block font-display text-[1.55rem] leading-none tracking-[-0.01em] transition-colors duration-200 group-hover:text-signal">
+											{theme.name}
+										</span>
+									</a>
+									<span class="mt-2 block min-h-[2.5em] text-[0.9rem] leading-snug u-ink-2">{theme.mood}</span>
+									<span
+										class="mt-3 block truncate font-mono text-[0.64rem] uppercase tracking-[0.08em] u-ink-3"
+										title={fontList}
+									>
+										{fontList}
+									</span>
+									<div class="mt-4 flex flex-1 flex-wrap items-end gap-1.5 border-t border-rule pt-3">
+										<a class="mini-btn" href={href(`themes/${theme.id}`)}>
+											Open preset <span class="arrow-move" aria-hidden="true">→</span>
+										</a>
+										<button
+											type="button"
+											class="mini-btn"
+											data-copy-value={presetCss(theme)}
+											aria-label={`Copy ${theme.name} preset CSS`}
+										>
+											Copy CSS
+										</button>
+										<button
+											type="button"
+											class="mini-btn"
+											data-copy-value={fontSetup(theme)}
+											aria-label={`Copy ${theme.name} fonts`}
+										>
+											Copy fonts
+										</button>
+									</div>
+								</div>
+							</div>
+						</li>
+					);
+				})
+			}
+		</ul>
+
+		<p class="card mt-4 text-center" data-preset-empty hidden>
+			No presets match that search. Try “dark”, “serif”, “playful” — or clear the filters.
+		</p>
+
+		<div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3" data-reveal>
+			<a class="btn" href={href('use')}>How to apply a preset <span class="arrow-move" aria-hidden="true">→</span></a>
+			<span class="small">Every preset page has live preview + copy + a downloadable <code class="font-mono text-[0.85em]">.css</code> file.</span>
+		</div>
+	</section>
+</Base>

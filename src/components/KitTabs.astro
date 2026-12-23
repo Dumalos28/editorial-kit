@@ -1,0 +1,34 @@
+---
+import { href } from '../lib/url';
+
+interface Props {
+	current: 'overview' | 'foundations' | 'components' | 'themes' | 'use';
+}
+
+const { current } = Astro.props;
+
+const tabs = [
+	{ id: 'overview', n: '01', label: 'Overview', href: href('') },
+	{ id: 'foundations', n: '02', label: 'Foundations', href: href('foundations') },
+	{ id: 'components', n: '03', label: 'Components', href: href('components') },
+	{ id: 'themes', n: '04', label: 'Presets', href: href('themes') },
+	{ id: 'use', n: '05', label: 'Use it', href: href('use') },
+] as const;
+---
+
+<nav class="kit-tabs" aria-label="Kit sections">
+	<div class="shell">
+		<ul class="kit-tabs-scroll">
+			{
+				tabs.map((tab) => (
+					<li>
+						<a href={tab.href} class="kit-tab" aria-current={tab.id === current ? 'page' : undefined}>
+							<span class="n" aria-hidden="true">{tab.n}</span>
+							{tab.label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</nav>

@@ -1,0 +1,319 @@
+---
+import type { ThemeDef } from '../data/themes';
+import { googleFontsUrl, previewStyle } from '../data/themes';
+
+interface Props {
+	theme: ThemeDef;
+	size?: 'mini' | 'full';
+}
+
+const { theme, size = 'mini' } = Astro.props;
+const p = theme.preview;
+const fontsUrl = googleFontsUrl(theme);
+const style = previewStyle(theme);
+---
+
+<div
+	class:list={['tp', `tp--${size}`]}
+	data-pattern={theme.tokens.pattern ?? 'none'}
+	style={style}
+	data-fonts={size === 'mini' && fontsUrl ? fontsUrl : undefined}
+	aria-hidden="true"
+>
+	<div class="tp-bar">
+		<span class="tp-brand">{p.brand}</span>
+		<span class="tp-nav">{p.nav.map((item) => <span>{item}</span>)}</span>
+	</div>
+
+	<div class="tp-body">
+		<p class="tp-kicker"><span class="tp-dot" aria-hidden="true"></span>{p.kicker}</p>
+		<p class="tp-headline">{p.headline} <em>{p.accent}</em></p>
+		<p class="tp-lede">{p.lede}</p>
+		<div class="tp-cta">
+			<span class="tp-btn">{p.cta}</span>
+			<span class="tp-link">{p.ctaAlt} →</span>
+		</div>
+	</div>
+
+	{
+		size === 'full' && (
+			<>
+				<div class="tp-cards">
+					<div class="tp-card">
+						<span class="tp-tag">{p.tag}</span>
+						<strong>{p.cardTitle}</strong>
+						<span>{p.cardBody}</span>
+					</div>
+					<div class="tp-card">
+						<span class="tp-tag">Note</span>
+						<strong>{p.cardTitle2}</strong>
+						<span>{p.cardBody2}</span>
+					</div>
+					<div class="tp-card tp-stat">
+						<span class="tp-tag">Metric</span>
+						<strong>{p.statValue}</strong>
+						<span>{p.statLabel}</span>
+					</div>
+				</div>
+				<div class="tp-foot">
+					<span>{p.brand} — © 2026</span>
+					<span>Built with this preset</span>
+				</div>
+			</>
+		)
+	}
+</div>
+
+<style>
+	.tp {
+		background: var(--tp-bg);
+		color: var(--tp-text);
+		font-family: var(--tp-font-body);
+		border: 1px solid var(--tp-border);
+		border-radius: var(--tp-radius);
+		overflow: hidden;
+		text-align: left;
+		line-height: 1.5;
+		position: relative;
+	}
+
+	.tp[data-pattern='grid'] {
+		background-image:
+			linear-gradient(var(--tp-pattern-color) 1px, transparent 1px),
+			linear-gradient(90deg, var(--tp-pattern-color) 1px, transparent 1px);
+		background-size: 36px 36px;
+	}
+
+	.tp-bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.7rem 1rem;
+		border-bottom: 1px solid var(--tp-border);
+		background: var(--tp-surface);
+		font-family: var(--tp-font-mono);
+		font-size: 0.62rem;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	.tp-brand {
+		font-weight: 700;
+		color: var(--tp-text);
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.tp-nav {
+		display: flex;
+		gap: 0.9rem;
+		color: var(--tp-muted);
+		white-space: nowrap;
+	}
+
+	.tp--mini .tp-nav span:nth-child(n + 3) {
+		display: none;
+	}
+
+	/* Mini previews keep a stable height so gallery cards line up */
+	.tp--mini .tp-kicker {
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.tp--mini .tp-headline {
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+		min-height: 2.06em;
+	}
+
+	.tp--mini .tp-lede {
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+		min-height: 3.2em;
+	}
+
+	.tp--mini .tp-cta {
+		min-height: 2.2rem;
+	}
+
+	.tp-body {
+		padding: 1.25rem 1rem 1.35rem;
+	}
+
+	.tp--full .tp-body {
+		padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 4vw, 2.75rem);
+	}
+
+	.tp-kicker {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-family: var(--tp-font-mono);
+		font-size: 0.6rem;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--tp-accent);
+	}
+
+	.tp-dot {
+		width: 0.4rem;
+		height: 0.4rem;
+		background: var(--tp-accent);
+		flex: none;
+	}
+
+	.tp-headline {
+		margin-top: 0.7rem;
+		font-family: var(--tp-font-display);
+		font-weight: var(--tp-display-weight, 700);
+		font-size: clamp(1.55rem, 3.4vw, 2.05rem);
+		line-height: 1.03;
+		letter-spacing: -0.015em;
+		text-wrap: balance;
+		color: var(--tp-text);
+	}
+
+	.tp--full .tp-headline {
+		margin-top: 0.9rem;
+		font-size: clamp(2.2rem, 5.2vw, 3.7rem);
+		line-height: 0.98;
+		letter-spacing: -0.022em;
+	}
+
+	.tp-headline em {
+		font-style: italic;
+		color: var(--tp-accent);
+	}
+
+	.tp-lede {
+		margin-top: 0.7rem;
+		max-width: 48ch;
+		color: var(--tp-muted);
+		font-size: 0.82rem;
+		line-height: 1.6;
+	}
+
+	.tp--full .tp-lede {
+		margin-top: 1rem;
+		font-size: 0.98rem;
+		line-height: 1.65;
+	}
+
+	.tp-cta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1rem;
+		margin-top: 1.1rem;
+	}
+
+	.tp--full .tp-cta {
+		margin-top: 1.5rem;
+	}
+
+	.tp-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		background: var(--tp-accent);
+		color: var(--tp-btn-text, #fff);
+		border: var(--tp-btn-border, none);
+		border-radius: var(--tp-btn-radius, var(--tp-radius));
+		box-shadow: var(--tp-btn-shadow, none);
+		padding: 0.5rem 0.95rem;
+		font-family: var(--tp-font-body);
+		font-size: 0.78rem;
+		font-weight: 600;
+		line-height: 1.2;
+	}
+
+	.tp--full .tp-btn {
+		padding: 0.7rem 1.2rem;
+		font-size: 0.86rem;
+	}
+
+	.tp-link {
+		font-size: 0.78rem;
+		color: var(--tp-text);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		text-decoration-color: var(--tp-accent);
+	}
+
+	.tp--full .tp-link {
+		font-size: 0.86rem;
+	}
+
+	.tp-cards {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 0.75rem;
+		padding: 0 clamp(1.25rem, 4vw, 2.75rem) clamp(1.25rem, 4vw, 2.5rem);
+	}
+
+	@media (min-width: 640px) {
+		.tp-cards {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+
+	.tp-card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		background: var(--tp-surface);
+		border: var(--tp-card-border, 1px solid var(--tp-border));
+		border-radius: var(--tp-radius);
+		box-shadow: var(--tp-shadow, none);
+		padding: 0.95rem 1rem;
+	}
+
+	.tp-tag {
+		font-family: var(--tp-font-mono);
+		font-size: 0.58rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--tp-accent);
+	}
+
+	.tp-card strong {
+		font-family: var(--tp-font-display);
+		font-weight: var(--tp-display-weight, 700);
+		font-size: 1.2rem;
+		line-height: 1.1;
+		color: var(--tp-text);
+	}
+
+	.tp-card span:last-child {
+		font-size: 0.8rem;
+		line-height: 1.55;
+		color: var(--tp-muted);
+	}
+
+	.tp-stat strong {
+		font-size: 1.8rem;
+		color: var(--tp-accent);
+	}
+
+	.tp-foot {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.5rem 1rem;
+		padding: 0.8rem clamp(1.25rem, 4vw, 2.75rem);
+		border-top: 1px solid var(--tp-border);
+		font-family: var(--tp-font-mono);
+		font-size: 0.56rem;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--tp-muted);
+	}
+</style>

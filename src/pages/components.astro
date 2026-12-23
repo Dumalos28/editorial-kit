@@ -1,0 +1,499 @@
+---
+import Base from '../layouts/Base.astro';
+import KitTabs from '../components/KitTabs.astro';
+import CodeBlock from '../components/CodeBlock.astro';
+import { href, asset } from '../lib/url';
+
+export const prerender = true;
+
+const s = {
+	headline: `<p class="label">UI/UX system — v1.0</p>
+
+<h1 class="display">
+  <span class="line-mask"><span class="line-inner">Paper, ink, and</span></span>
+  <span class="line-mask"><em class="line-inner accent" style="--d:160ms">one signal colour.</em></span>
+</h1>
+
+<p class="lede">One short lede — at most two sentences — that says what this page is.</p>`,
+	ledger: `<p class="ledger">
+  <span>01</span><span class="ledger-line"></span><span>Learn in this order</span>
+</p>
+
+<h2 class="h2 u-mt-4">Start here, <em class="accent">not everywhere.</em></h2>`,
+	buttons: `<a class="btn" href="#">Primary button <span class="arrow-move" aria-hidden="true">→</span></a>
+<a class="glink ulink" href="#">Text link with arrow <span class="arrow-move" aria-hidden="true">→</span></a>
+
+<!-- on a dark surface -->
+<a class="btn btn-invert" href="#">Inverted button <span class="arrow-move" aria-hidden="true">→</span></a>`,
+	cards: `<div class="card-strong">
+  <p class="label">Build to prove it</p>
+  <h3 class="h2 u-mt-3">Make one thing, <em class="accent">finish it.</em></h3>
+  <p class="body u-mt-3">A one-paragraph description of what to build and why.</p>
+</div>
+
+<a class="source-card" href="https://developer.mozilla.org" target="_blank" rel="noopener">
+  <span class="label">01 · Docs ↗</span>
+  <span class="title">MDN Web Docs</span>
+  <span class="note">The reference for HTML, CSS and JavaScript.</span>
+</a>`,
+	steps: `<ol class="steps">
+  <li>
+    <h3>Elements &amp; document anatomy</h3>
+    <p>One h1 per page, landmarks, lists, links, real alt text.</p>
+  </li>
+  <li>
+    <h3>Forms, labels &amp; buttons</h3>
+    <p>Every input gets a label. Know how a form submits.</p>
+  </li>
+  <li>
+    <h3>Semantics &amp; accessibility</h3>
+    <p>Headings in order, visible keyboard focus.</p>
+  </li>
+</ol>`,
+	lists: `<ul class="arrow-list">
+  <li>Docs first, videos second.</li>
+  <li>Type every example by hand.</li>
+  <li>Never keep code you can’t explain.</li>
+</ul>
+
+<ul class="trap-list">
+  <li>Memorising every tag — learn the 25 you use.</li>
+  <li>Jumping to a framework before the basics.</li>
+</ul>`,
+	chips: `<nav class="chip-row no-scrollbar" aria-label="Tracks">
+  <a class="chip" href="#" aria-current="page"><span class="num">01</span>HTML</a>
+  <a class="chip" href="#"><span class="num">02</span>CSS</a>
+  <a class="chip" href="#"><span class="num">03</span>JavaScript</a>
+</nav>`,
+	toggle: `<button type="button" class="progress-toggle" aria-pressed="false" data-toggle>
+  <span class="progress-box" aria-hidden="true">
+    <svg width="12" height="10" viewBox="0 0 12 10" fill="none">
+      <path d="M1 5.2 4.2 8.4 11 1.4" stroke="currentColor" stroke-width="2"/>
+    </svg>
+  </span>
+  <span class="label">Mark as started</span>
+</button>`,
+	progress: `<div class="progress-bar" role="progressbar" aria-label="Tracks started"
+     aria-valuemin="0" aria-valuemax="16" aria-valuenow="6">
+  <div class="progress-fill" style="width: 37.5%"></div>
+</div>`,
+	form: `<div class="field-row">
+  <div>
+    <label class="label" for="name">Name</label>
+    <input class="field" id="name" name="name" placeholder="Your name">
+  </div>
+  <div>
+    <label class="label" for="email">Email</label>
+    <input class="field" id="email" name="email" type="email" placeholder="you@example.com">
+    <p class="field-error">Enter a valid email address.</p>
+  </div>
+</div>
+
+<div class="u-mt-6">
+  <label class="label" for="message">Message</label>
+  <textarea class="field u-mt-2" id="message" name="message" rows="3" placeholder="A few sentences about the project…"></textarea>
+</div>
+
+<button type="button" class="btn u-mt-6">Send message <span class="arrow-move" aria-hidden="true">→</span></button>`,
+	callouts: `<div class="callout">
+  <p class="label">Why OJT &amp; jobs care</p>
+  <p class="body u-mt-2">Interviewers ask you to explain arrays, objects and async — not your framework’s hooks.</p>
+</div>
+
+<blockquote class="quote u-mt-8">Slop is not a tool. It is work nobody was accountable for.</blockquote>`,
+	stats: `<div class="stats">
+  <div class="stat">
+    <p class="label">Tracks</p>
+    <p class="stat-value">16</p>
+  </div>
+  <div class="stat">
+    <p class="label">Started</p>
+    <p class="stat-value is-signal">06</p>
+  </div>
+  <div class="stat">
+    <p class="label">Hours</p>
+    <p class="stat-value">42</p>
+  </div>
+</div>`,
+	code: `<figure class="code-card">
+  <figcaption class="code-head">
+    <span class="label">specimen.css</span>
+    <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+  </figcaption>
+  <pre class="code-body"><code>:root { --paper: #f3efe4; --signal: #c43d12; }</code></pre>
+</figure>`,
+};
+---
+
+<Base
+	title="Components — The Editorial Kit"
+	description="Sixteen live components from The Editorial Kit with copyable HTML: buttons, cards, ledgers, lists, chips, forms, progress toggles, code cards, stats and callouts."
+>
+	<KitTabs current="components" />
+
+	<section class="shell pt-10 sm:pt-14">
+		<p class="label fade-up flex items-center gap-3" style="--d: 20ms">
+			<span class="h-1.5 w-1.5 bg-signal" aria-hidden="true"></span>
+			03 — Components
+		</p>
+		<h1 class="h1 mt-5">
+			<span class="line-mask"><span class="line-inner">Copy, paste,</span></span>
+			<span class="line-mask"><em class="line-inner accent" style="--d: 150ms">make it yours.</em></span>
+		</h1>
+		<p class="lede fade-up mt-6" style="--d: 300ms">
+			Every component below is live and built from the classes in <code class="font-mono text-[0.85em]">editorial.css</code>.
+			Hit <strong>Copy</strong> and paste the HTML into your project — no build step, no framework.
+		</p>
+
+		<div class="fade-up mt-7 flex flex-wrap items-center gap-x-4 gap-y-3" style="--d: 400ms">
+			<a class="btn" href={asset('kit/editorial-kit.zip')} download>
+				Download the kit (.zip)
+				<span aria-hidden="true">↓</span>
+			</a>
+			<a class="glink ulink text-[0.95rem]" href={asset('kit/editorial.css')} download>
+				editorial.css
+				<span class="arrow-move" aria-hidden="true">↓</span>
+			</a>
+			<a class="glink ulink text-[0.95rem]" href={asset('kit/editorial.js')} download>
+				editorial.js
+				<span class="arrow-move" aria-hidden="true">↓</span>
+			</a>
+		</div>
+
+		<nav class="chip-row no-scrollbar mt-8" aria-label="Components on this page">
+			<a class="chip" href="#type"><span class="num">01</span>Headlines</a>
+			<a class="chip" href="#ledger"><span class="num">02</span>Ledger</a>
+			<a class="chip" href="#buttons"><span class="num">03</span>Buttons</a>
+			<a class="chip" href="#cards"><span class="num">04</span>Cards</a>
+			<a class="chip" href="#lists"><span class="num">05</span>Lists</a>
+			<a class="chip" href="#chips"><span class="num">06</span>Chips</a>
+			<a class="chip" href="#progress"><span class="num">07</span>Progress</a>
+			<a class="chip" href="#forms"><span class="num">08</span>Forms</a>
+			<a class="chip" href="#callouts"><span class="num">09</span>Callouts</a>
+			<a class="chip" href="#stats"><span class="num">10</span>Stats</a>
+			<a class="chip" href="#code"><span class="num">11</span>Code card</a>
+		</nav>
+	</section>
+
+	<div class="shell">
+		<!-- 01 Headlines -->
+		<section id="type" class="mt-16 sm:mt-20" data-reveal>
+			<div class="grid gap-6 xl:grid-cols-12 xl:gap-8">
+				<div class="xl:col-span-7">
+					<p class="ledger"><span>01</span><span class="ledger-line"></span><span>Headlines &amp; ledes</span></p>
+					<h2 class="h3 mt-3">Headlines &amp; ledes</h2>
+					<p class="small mt-2">Masked serif lines, one italic accent word, one short lede.</p>
+					<div class="demo-canvas mt-5">
+						<p class="label">UI/UX system — v1.0</p>
+						<p class="h1 mt-3">
+							<span class="line-mask"><span class="line-inner">Paper, ink, and</span></span>
+							<span class="line-mask"><em class="line-inner accent" style="--d: 140ms">one signal colour.</em></span>
+						</p>
+						<p class="lede mt-5">One short lede — at most two sentences — that says what this page is.</p>
+					</div>
+				</div>
+				<div class="xl:col-span-5 xl:self-end">
+					<CodeBlock label="headline.html" code={s.headline} />
+				</div>
+			</div>
+		</section>
+
+		<!-- 02 Ledger -->
+		<section id="ledger" class="mt-16 sm:mt-20" data-reveal>
+			<div class="grid gap-6 xl:grid-cols-12 xl:gap-8">
+				<div class="xl:col-span-7">
+					<p class="ledger"><span>02</span><span class="ledger-line"></span><span>Section ledger</span></p>
+					<h2 class="h3 mt-3">Section ledger</h2>
+					<p class="small mt-2">The numbered overline + hairline + heading that opens every section.</p>
+					<div class="demo-canvas mt-5">
+						<p class="ledger"><span>01</span><span class="ledger-line"></span><span>Learn in this order</span></p>
+						<p class="h2 mt-4">Start here, <em class="accent">not everywhere.</em></p>
+					</div>
+				</div>
+				<div class="xl:col-span-5 xl:self-end">
+					<CodeBlock label="ledger.html" code={s.ledger} />
+				</div>
+			</div>
+		</section>
+
+		<!-- 03 Buttons -->
+		<section id="buttons" class="mt-16 sm:mt-20" data-reveal>
+			<div class="grid gap-6 xl:grid-cols-12 xl:gap-8">
+				<div class="xl:col-span-7">
+					<p class="ledger"><span>03</span><span class="ledger-line"></span><span>Buttons &amp; links</span></p>
+					<h2 class="h3 mt-3">Buttons &amp; links</h2>
+					<p class="small mt-2">Square ink button, underlined text link, arrow that travels on hover.</p>
+					<div class="demo-canvas mt-5">
+						<div class="flex flex-wrap items-center gap-x-6 gap-y-4">
+							<a class="btn" href="#buttons">Primary button <span class="arrow-move" aria-hidden="true">→</span></a>
+							<a class="glink ulink text-[0.95rem]" href="#buttons">Text link with arrow <span class="arrow-move" aria-hidden="true">→</span></a>
+						</div>
+						<div class="is-dark mt-5 flex flex-wrap items-center gap-4 p-5" style="background: var(--ink)">
+							<a class="btn btn-invert" href="#buttons">Inverted button <span class="arrow-move" aria-hidden="true">→</span></a>
+							<span class="label u-paper-60">on a dark surface</span>
+						</div>
+					</div>
+				</div>
+				<div class="xl:col-span-5 xl:self-end">
+					<CodeBlock label="buttons.html" code={s.buttons} />
+				</div>
+			</div>
+		</section>
+
+		<!-- 04 Cards -->
+		<section id="cards" class="mt-16 sm:mt-20" data-reveal>
+			<div class="grid gap-6 xl:grid-cols-12 xl:gap-8">
+				<div class="xl:col-span-7">
+					<p class="ledger"><span>04</span><span class="ledger-line"></span><span>Cards</span></p>
+					<h2 class="h3 mt-3">Cards</h2>
+					<p class="small mt-2">Hairline card, ink-bordered feature card with a hard shadow, and the hover-lift source card.</p>
+					<div class="demo-canvas mt-5 grid gap-4 sm:grid-cols-2">
+						<div class="card">
+							<p class="label">Hairline card</p>
+							<p class="mt-2 text-[0.93rem] leading-relaxed u-ink-2">A plain 1px border — the default container for quiet content.</p>
+						</div>
+						<div class="card-strong">
+							<p class="label">Build to prove it</p>
+							<h3 class="h2 mt-3">Make one thing, <em class="accent">finish it.</em></h3>
+							<p class="body mt-3">A one-paragraph description of what to build and why.</p>
+						</div>
+						<div class="sm:col-span-2">
+							<a class="source-card" href="#cards">
+								<span class="flex items-center justify-between">
+									<span class="label">01 · Docs</span>
+									<span class="arrow-move font-mono text-sm" aria-hidden="true">↗</span>
+								</span>
+								<span class="title">MDN Web Docs</span>
+								<span class="note">The reference for HTML, CSS and JavaScript.</span>
+							</a>
+						</div>
+					</div>
+				</div>
+				<div class="xl:col-span-5 xl:self-end">
+					<CodeBlock label="cards.html" code={s.cards} />
+				</div>
+			</div>
+		</section>
+
+		<!-- 05 Lists -->
+		<section id="lists" class="mt-16 sm:mt-20" data-reveal>
+			<div class="grid gap-6 xl:grid-cols-12 xl:gap-8">
+				<div class="xl:col-span-7">
+					<p class="ledger"><span>05</span><span class="ledger-line"></span><span>Lists</span></p>
+					<h2 class="h3 mt-3">Lists</h2>
+					<p class="small mt-2">Auto-numbered steps, orange-arrow habits and muted trap boxes.</p>
+					<div class="demo-canvas mt-5 grid gap-8">
+						<ol class="steps">
+							<li>
+								<h3>Elements &amp; document anatomy</h3>
+								<p>One h1 per page, landmarks, lists, links, real alt text.</p>
+							</li>
+							<li>
+								<h3>Forms, labels &amp; buttons</h3>
+								<p>Every input gets a label. Know how a form submits.</p>
+							</li>
+						</ol>
+						<ul class="arrow-list">
+							<li>Docs first, videos second.</li>
+							<li>Type every example by hand.</li>
+							<li>Never keep code you can’t explain.</li>
+						</ul>
+						<ul class="trap-list">
+							<li>Memorising every tag — learn the 25 you use.</li>
+							<li>Jumping to a framework before the basics.</li>
+						</ul>
+					</div>
+				</div>
+				<div class="xl:col-span-5 xl:self-end">
+					<div class="grid gap-4">
+						<CodeBlock label="steps.html" code={s.steps} />
+						<CodeBlock label="habits-and-traps.html" code={s.lists} />
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- 06 Chips -->
+		<section id="chips" class="mt-16 sm:mt-20" data-reveal>
+			<div class="grid gap-6 xl:grid-cols-12 xl:gap-8">
+				<div class="min-w-0 xl:col-span-7">
+					<p class="ledger"><span>06</span><span class="ledger-line"></span><span>Chips</span></p>
+					<h2 class="h3 mt-3">Chips</h2>
+					<p class="small mt-2">Horizontal, scrollable track switchers. Active state comes from <code class="font-mono text-[0.85em]">aria-current="page"</code>.</p>
+					<div class="demo-canvas mt-5">
+						<div class="chip-row no-scrollbar">
+							<a class="chip" href="#chips" aria-current="page"><span class="num">01</span>HTML</a>
+							<a class="chip" href="#chips"><span class="num">02</span>CSS</a>
+							<a class="chip" href="#chips"><span class="num">03</span>JavaScript</a>
+							<a class="chip" href="#chips"><span class="num">04</span>TypeScript</a>
+							<a class="chip" href="#chips"><span class="num">05</span>Git</a>
+						</div>
+					</div>
+				</div>
+				<div class="xl:col-span-5 xl:self-end">
+					<CodeBlock label="chips.html" code={s.chips} />
+				</div>
+			</div>
+		</section>
+
+		<!-- 07 Progress -->
+		<section id="progress" class="mt-16 sm:mt-20" data-reveal>
+			<div class="grid gap-6 xl:grid-cols-12 xl:gap-8">
+				<div class="xl:col-span-7">
+					<p class="ledger"><span>07</span><span class="ledger-line"></span><span>Progress toggle &amp; bar</span></p>
+					<h2 class="h3 mt-3">Progress toggle &amp; bar</h2>
+					<p class="small mt-2">A real <code class="font-mono text-[0.85em]">aria-pressed</code> toggle with a popping check, plus a signal fill bar.</p>
+					<div class="demo-canvas mt-5 grid gap-6">
+						<div class="flex flex-wrap items-center gap-x-4 gap-y-3">
+							<button type="button" class="progress-toggle" aria-pressed="false" data-toggle>
+								<span class="progress-box" aria-hidden="true">
+									<svg width="12" height="10" viewBox="0 0 12 10" fill="none">
+										<path d="M1 5.2 4.2 8.4 11 1.4" stroke="currentColor" stroke-width="2"></path>
+									</svg>
+								</span>
+								<span class="label">Mark as started</span>
+							</button>
+							<span class="small">Click it — the check pops and the box fills with signal.</span>
+						</div>
+						<div>
+							<div class="flex items-baseline justify-between gap-4">
+								<p class="label">Your progress</p>
+								<p class="font-mono text-[0.72rem]">6 / 16</p>
+							</div>
+							<div class="progress-bar mt-2" role="progressbar" aria-label="Tracks started" aria-valuemin="0" aria-valuemax="16" aria-valuenow="6">
+								<div class="progress-fill" style="width: 37.5%"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="xl:col-span-5 xl:self-end">
+					<div class="grid gap-4">
+						<CodeBlock label="toggle.html" code={s.toggle} />
+						<CodeBlock label="progress-bar.html" code={s.progress} />
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- 08 Forms -->
+		<section id="forms" class="mt-16 sm:mt-20" data-reveal>
+			<div class="grid gap-6 xl:grid-cols-12 xl:gap-8">
+				<div class="xl:col-span-7">
+					<p class="ledger"><span>08</span><span class="ledger-line"></span><span>Forms</span></p>
+					<h2 class="h3 mt-3">Forms</h2>
+					<p class="small mt-2">Underline fields, 16px text (no Android zoom), a visible error state and a 44px+ hit area.</p>
+					<div class="demo-canvas mt-5">
+						<div class="field-row">
+							<div>
+								<label class="label" for="demo-name">Name</label>
+								<input class="field mt-1" id="demo-name" name="demo-name" placeholder="Your name" autocomplete="off" />
+							</div>
+							<div>
+								<label class="label" for="demo-email">Email</label>
+								<input class="field mt-1" id="demo-email" name="demo-email" type="email" placeholder="you@example.com" aria-invalid="true" aria-describedby="demo-email-error" autocomplete="off" />
+								<p class="field-error" id="demo-email-error">Enter a valid email address.</p>
+							</div>
+						</div>
+						<div class="mt-6">
+							<label class="label" for="demo-message">Message</label>
+							<textarea class="field mt-1" id="demo-message" name="demo-message" rows="3" placeholder="A few sentences about the project…"></textarea>
+						</div>
+						<button type="button" class="btn mt-6">Send message <span class="arrow-move" aria-hidden="true">→</span></button>
+					</div>
+				</div>
+				<div class="xl:col-span-5 xl:self-end">
+					<CodeBlock label="forms.html" code={s.form} />
+				</div>
+			</div>
+		</section>
+
+		<!-- 09 Callouts -->
+		<section id="callouts" class="mt-16 sm:mt-20" data-reveal>
+			<div class="grid gap-6 xl:grid-cols-12 xl:gap-8">
+				<div class="xl:col-span-7">
+					<p class="ledger"><span>09</span><span class="ledger-line"></span><span>Callouts &amp; quotes</span></p>
+					<h2 class="h3 mt-3">Callouts &amp; quotes</h2>
+					<p class="small mt-2">A 2px signal rule on the left — for the one line a reader must not miss.</p>
+					<div class="demo-canvas mt-5">
+						<div class="callout">
+							<p class="label">Why OJT &amp; jobs care</p>
+							<p class="body u-mt-2">Interviewers ask you to explain arrays, objects and async — not your framework’s hooks.</p>
+						</div>
+						<blockquote class="quote u-mt-8">Slop is not a tool. It is work nobody was accountable for.</blockquote>
+					</div>
+				</div>
+				<div class="xl:col-span-5 xl:self-end">
+					<CodeBlock label="callouts.html" code={s.callouts} />
+				</div>
+			</div>
+		</section>
+
+		<!-- 10 Stats -->
+		<section id="stats" class="mt-16 sm:mt-20" data-reveal>
+			<div class="grid gap-6 xl:grid-cols-12 xl:gap-8">
+				<div class="xl:col-span-7">
+					<p class="ledger"><span>10</span><span class="ledger-line"></span><span>Stats</span></p>
+					<h2 class="h3 mt-3">Stats</h2>
+					<p class="small mt-2">Three numbers in a hairline grid — real figures, serif numerals.</p>
+					<div class="demo-canvas mt-5">
+						<div class="stats">
+							<div class="stat">
+								<p class="label">Tracks</p>
+								<p class="stat-value">16</p>
+							</div>
+							<div class="stat">
+								<p class="label">Started</p>
+								<p class="stat-value is-signal">06</p>
+							</div>
+							<div class="stat">
+								<p class="label">Hours</p>
+								<p class="stat-value">42</p>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="xl:col-span-5 xl:self-end">
+					<CodeBlock label="stats.html" code={s.stats} />
+				</div>
+			</div>
+		</section>
+
+		<!-- 11 Code card -->
+		<section id="code" class="mt-16 sm:mt-20" data-reveal>
+			<div class="grid gap-6 xl:grid-cols-12 xl:gap-8">
+				<div class="xl:col-span-7">
+					<p class="ledger"><span>11</span><span class="ledger-line"></span><span>Code card</span></p>
+					<h2 class="h3 mt-3">Code card</h2>
+					<p class="small mt-2">The dark specimen card with a 9px signal shadow and a blinking cursor.</p>
+					<div class="demo-canvas mt-5">
+						<figure class="code-card m-0">
+							<figcaption class="code-head">
+								<span class="label">specimen.css</span>
+								<span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+							</figcaption>
+							<pre class="code-body"><code>{':root { --paper: #f3efe4; --signal: #c43d12; }'}</code></pre>
+						</figure>
+					</div>
+				</div>
+				<div class="xl:col-span-5 xl:self-end">
+					<CodeBlock label="code-card.html" code={s.code} />
+				</div>
+			</div>
+		</section>
+
+		<section class="mt-20 sm:mt-28">
+			<div class="card-strong" data-reveal>
+				<div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+					<div class="lg:col-span-8">
+						<p class="ledger"><span>Next</span><span class="ledger-line"></span><span>Choose a direction</span></p>
+						<h2 class="h2 mt-4">One system, <em class="accent">ten directions.</em></h2>
+						<p class="body mt-3">Components stay the same. Presets change colour, type and shape for a completely different mood.</p>
+					</div>
+					<div class="flex flex-wrap gap-4 lg:col-span-4 lg:justify-end">
+						<a class="btn" href={href('themes')}>Browse presets <span class="arrow-move" aria-hidden="true">→</span></a>
+					</div>
+				</div>
+			</div>
+		</section>
+	</div>
+</Base>
